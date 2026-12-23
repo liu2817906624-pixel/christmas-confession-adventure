@@ -1,0 +1,46 @@
+/* Vintage multicolor emphasis; existing type sizes, spacing and layout are retained. */
+:root {
+ --word-rose:#a1264b; --word-violet:#70458c; --word-teal:#23656a;
+ --word-amber:#805314; --word-green:#355e34; --word-blue:#315d8c;
+}
+.ink-accent { background:transparent; padding:0; margin:0; border:0; font:inherit; letter-spacing:inherit; }
+.ink-rose { color:var(--word-rose); }
+.ink-violet { color:var(--word-violet); }
+.ink-teal { color:var(--word-teal); }
+.ink-amber { color:var(--word-amber); }
+.ink-green { color:var(--word-green); }
+.ink-blue { color:var(--word-blue); }
+:is(.night-mode,.wallpaper-mode,.closing-mode,.closing-scene,.wallpaper-scene) {
+ --word-rose:#f2b8c9; --word-violet:#d6b9ec; --word-teal:#a8ded7;
+ --word-amber:#f0d39c; --word-green:#bfdba6; --word-blue:#b0d6f3;
+}
+:is(.blood-moon-mode,.horror-scene) {
+ --word-rose:#f0a8bd; --word-violet:#ceb1e9; --word-teal:#acd3c6;
+ --word-amber:#ebc094; --word-green:#d0d4a5; --word-blue:#b6c8e9;
+}
+/* Light paper stays dark enough to read, even when the page outside is night. */
+:is(.christmas-note,.winter-postcard,.polaroid,.ending-card,.snow-speech,
+ .packing-rules,.packing-layout,.piece-button,.game-hud,.completed-controls,
+ .meter-card,.comment-card,.decision-button,.bad-ending,.marketing-success,
+ .ending-stamp.found,.phrase-pill,.secondary-button,.bingo-paper) {
+ --word-rose:#a1264b; --word-violet:#70458c; --word-teal:#23656a;
+ --word-amber:#805314; --word-green:#355e34; --word-blue:#315d8c;
+}
+/* Small colored words on wine/blue controls use the lighter set. */
+:is(.primary-button,.box-title,.window-title,.wallpaper-home,.wallpaper-music,
+ .ending-slot,.boost-label,.closing-toolbar,.closing-postscript) {
+ --word-rose:#f2b8c9; --word-violet:#d6b9ec; --word-teal:#a8ded7;
+ --word-amber:#f0d39c; --word-green:#bfdba6; --word-blue:#b0d6f3;
+}
+.ending-slot.ending-theme-blood {
+ --word-rose:#f0a8bd; --word-violet:#ceb1e9; --word-teal:#acd3c6;
+ --word-amber:#ebc094; --word-green:#d0d4a5; --word-blue:#b6c8e9;
+}
+.connection-list .ok .ink-accent { color:inherit; }
+.closing-letter .ink-accent { text-shadow:none; }
+
+/* The original red title bars and buttons keep near-white, gently tinted words. */
+:is(.primary-button,.box-title,.window-title) {
+ --word-rose:#fff4f8; --word-violet:#f9f4ff; --word-teal:#eefff8;
+ --word-amber:#fff8e0; --word-green:#f1ffe8; --word-blue:#f2f8ff;
+}

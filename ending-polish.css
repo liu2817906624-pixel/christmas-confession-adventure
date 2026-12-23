@@ -1,0 +1,99 @@
+/* A quiet, ornate letterhead for the heart ending. */
+.closing-sky {
+  background: radial-gradient(ellipse at 50% 5%, #805b5c30, transparent 43%),
+    radial-gradient(ellipse at 13% 35%, #4b787820, transparent 38%),
+    linear-gradient(#101a2cf0, #1c293de8), url('assets/snow-town.svg?v=25') center / cover;
+}
+.closing-layout { gap: clamp(18px, 3.5vw, 48px); padding-top: 100px; }
+.closing-letter { padding-inline: 6px; font-size: 17px; line-height: 2.2; color: #f1e5d4; }
+.closing-letter > p { text-wrap: pretty; }
+.heart-ending-masthead {
+  position: relative; isolation: isolate; min-height: 250px; margin: 0 -8px 52px;
+  color: #c9a77f; user-select: none; pointer-events: none;
+}
+.heart-ending-masthead::before {
+  content: ''; position: absolute; inset: 5% 8% 0; z-index: -1;
+  background: radial-gradient(ellipse, #d5a6b526, #ceaa7920 25%, transparent 68%);
+}
+.heart-title-frame { position: absolute; inset: 0; width: 100%; height: 100%; stroke-width: .9; opacity: .73; }
+.heart-ending-masthead .heart-ending-title {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: .13em;
+  margin: 0; padding: 0 0 12px; font: 600 clamp(46px, 5.6vw, 72px)/1.1 'Songti SC', 'STSong', 'Noto Serif SC', Georgia, serif;
+  letter-spacing: .1em; color: #f5dfcc; text-shadow: 0 2px 2px #0c152a99, 0 0 24px #edc2bf25;
+}
+.heart-title-core { font-size: 1.28em; font-weight: 500; }
+.heart-title-rest { font-size: .84em; }
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .heart-ending-title > span {
+    background: linear-gradient(170deg, #fff8e9 14%, #efced1 47%, #deb996 75%, #fff1d6 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 1px #080f1d90);
+  }
+}
+.heart-title-keepsakes { position: absolute; inset: 0; z-index: 1; }
+.heart-jewel { position: absolute; width: 29px; height: 29px; object-fit: contain; filter: drop-shadow(0 0 9px #e1c5ac38); animation: letter-jewel-drift 7s ease-in-out infinite; }
+.heart-jewel-crystal { left: calc(38% - 14px); top: 37px; }
+.heart-jewel-moon { left: calc(50% - 14px); top: 18px; width: 28px; height: 28px; animation-delay: -2s; }
+.heart-jewel-snow { left: calc(62% - 14px); top: 37px; animation-delay: -4s; }
+.heart-title-flourish { position: absolute; width: 64%; height: 32px; left: 18%; bottom: 22px; opacity: .85; }
+.heart-title-glint { position: absolute; color: #f8e8c7; font: 20px Georgia, serif; opacity: .6; animation: letter-star-breathe 5.5s ease-in-out infinite; }
+.glint-one { left: 25%; top: 69px; }
+.glint-two { right: 23%; top: 158px; font-size: 13px; animation-delay: -2s; }
+.glint-three { right: 30%; top: 55px; font-size: 10px; animation-delay: -4s; }
+.closing-letter .closing-salutation { margin-bottom: 34px; color: #f2cbd0; letter-spacing: 1px; }
+.closing-letter > p.closing-section-start { margin-top: 70px; }
+.closing-letter .closing-english { font-size: 20px; color: #e6c4b2; letter-spacing: .5px; }
+.closing-props { position: relative; padding-top: 220px; gap: 62px; }
+.closing-props::before { content: ''; position: absolute; top: 240px; bottom: 140px; left: 50%; width: 1px; background: linear-gradient(transparent, #b5a38925 8%, #b5a38925 92%, transparent); z-index: -1; }
+.closing-prop { opacity: .86; }
+.closing-prop-art { box-sizing: border-box; padding: 10px; border: 1px solid #c9af862c; border-radius: 3px; background: radial-gradient(ellipse at 50% 40%, #77898314, #1b28385c); box-shadow: 0 8px 24px #050e1c22; filter: none; }
+.closing-prop-art img { filter: drop-shadow(0 3px 6px #050d1c50); }
+.closing-prop figcaption { margin-top: 11px; color: #baaead; letter-spacing: .35px; }
+.prop-town .closing-prop-art { padding: 6px; }
+.prop-sea .closing-prop-art, .prop-tale .closing-prop-art { padding: 5px; }
+.closing-letter .closing-signature { position: relative; margin-top: 70px; padding-top: 28px; font-size: 16px; }
+.closing-letter .closing-signature::before { content: ''; position: absolute; right: 0; top: 0; width: 95px; height: 1px; background: linear-gradient(90deg, transparent, #c9a78199); }
+.closing-postscript { margin-top: 55px; padding: 30px 20px; border: 1px solid #d1af8d42; border-radius: 3px; background: linear-gradient(135deg, #d1ad9620, #2c3b4926); box-shadow: 0 8px 24px #050e1c1a; color: #ecd9c7; }
+.closing-postscript a { display: inline-block; margin-top: 5px; padding: 4px 0; }
+.closing-letter > #closing-bottom-home { padding: 10px 22px; border-color: #cfb39780; background: #243646; color: #eed8c0; border-radius: 3px; }
+.closing-toolbar { height: 76px; background: linear-gradient(#111b2bf7, #111b2bb5 60%, transparent); }
+.closing-toolbar .wallpaper-home { background: #1c2b3ed9; border-color: #cfb39755; color: #edddc5; opacity: .95; }
+.closing-progress { color: #d1b79f; }
+.closing-read-hint { color: #c9bfbc; padding-block: 22px 16px; }
+@keyframes letter-jewel-drift { 50% { transform: translateY(-4px) rotate(4deg); } }
+@keyframes letter-star-breathe { 50% { opacity: .2; transform: scale(.7) rotate(15deg); } }
+@media (max-width: 700px) {
+  .closing-layout { grid-template-columns: 28px minmax(0, 1fr) 28px; gap: 12px; padding: 86px 12px 110px; }
+  .closing-letter { padding: 0; font-size: 16px; line-height: 2.2; letter-spacing: .2px; }
+  .heart-ending-masthead { min-height: 190px; margin: 0 -6px 36px; }
+  .heart-ending-masthead .heart-ending-title { font-size: clamp(38px, 10vw, 55px); padding-bottom: 3px; }
+  .heart-title-frame { opacity: .58; }
+  .heart-jewel { width: 22px; height: 22px; }
+  .heart-jewel-crystal { left: calc(36% - 11px); top: 27px; }
+  .heart-jewel-moon { left: calc(50% - 11px); top: 11px; }
+  .heart-jewel-snow { left: calc(64% - 11px); top: 27px; }
+  .heart-title-flourish { bottom: 10px; width: 70%; left: 15%; }
+  .glint-one { top: 52px; left: 17%; font-size: 14px; }
+  .glint-two { top: 124px; right: 17%; font-size: 10px; }
+  .glint-three { top: 38px; right: 23%; font-size: 8px; }
+  .closing-letter .closing-salutation { font-size: 20px; margin-bottom: 30px; }
+  .closing-letter > p.closing-section-start { margin-top: 52px; }
+  .closing-letter .closing-english { font-size: 18px; }
+  .closing-props { padding-top: 200px; gap: 50px; }
+  .closing-props::before { top: 220px; opacity: .5; }
+  .closing-prop-art { height: 58px; padding: 3px; border-color: #c9af8620; }
+  .closing-prop figcaption { display: none; }
+  .prop-town .closing-prop-art { height: 110px; padding: 2px; }
+  .prop-tale .closing-prop-art, .prop-sea .closing-prop-art { padding: 2px; }
+  .closing-letter .closing-signature { font-size: 14px; }
+  .closing-postscript { padding: 24px 12px; font-size: 12px; }
+}
+@media (max-width: 380px) {
+  .closing-layout { grid-template-columns: 20px minmax(0, 1fr) 20px; gap: 10px; padding-inline: 10px; }
+  .closing-letter { font-size: 15px; }
+  .heart-ending-masthead { margin-inline: -3px; }
+  .heart-ending-masthead .heart-ending-title { font-size: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heart-jewel, .heart-title-glint { animation: none; }
+}

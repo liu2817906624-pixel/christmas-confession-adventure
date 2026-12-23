@@ -1,0 +1,15 @@
+export const STORAGE_KEY='christmas-confession-v1';
+export const GAME_STAGES=['packing','sea','piano','marketing','ending'];
+export function createInitialState(){return{stage:'home',recipientName:'',recipientConfirmed:false,senderName:'',finaleHomeUnlocked:false,stolen:false,sleighCrashed:false,morningBypass:false,morningVisited:false,moonSolved:false,marketingPlayed:false,authorToolsUnlocked:false,envelopeOpened:false,envelopeCeremonySeen:false,envelopeCeremonyArt:0,lastMoonProbe:null,nightMode:false,birthdayVerified:false,easterUnlocked:false,easterSequencePending:false,santaGuideSpoken:false,wallpaperUnlocked:false,horrorUnlocked:false,homeTheme:'classic',seenEndings:{normal:false,snow:false,horror:false},trueEndingUnlocked:false,trueEndingOffered:false,trueLetterProgress:0,snowQuestionUntil:0,guideUntil:0,found:[],memoryFaces:null,done:{},endings:[],mazePos:{x:12,y:8},guestbook:[]}}
+export function resetAdventureState(state,storage,overrides={}){const guestbook=Array.isArray(state.guestbook)?structuredClone(state.guestbook):[];for(const name of Object.keys(state))delete state[name];Object.assign(state,createInitialState(),{guestbook},overrides);try{storage?.setItem(STORAGE_KEY,JSON.stringify(state))}catch{}return state}
+export function navigationItems(state){return state.stolen?[['home','圣诞首页','✉'],['memories','相识的回忆','▧'],['maze','我们的冒险','✣'],['ending','最后的祝福','♡']]:[['home','圣诞首页','✉'],['memories','回忆相册','▧']]}
+export function isInitialMaze(done){return !GAME_STAGES.some(stage=>done[stage])}
+export function roomPalette({initial,complete,highlight,locked}){if(initial)return{floor:'#d8cfad',wall:'#a38f69',door:'#9e8171',label:'#897859'};return{floor:complete?'#b6c6a0':highlight?'#e3c99b':'#d8cfad',wall:locked?'#a8907b':complete?'#738b65':'#a38f69',door:locked?'#9e8171':'#e3d9ac',label:highlight?'#a64349':complete?'#557349':'#897859'}}
+export function moodChanges(before,after){return after.map((value,index)=>({index,delta:value-before[index]})).filter(change=>Math.abs(change.delta)>10)}
+
+export function hasAllFailures(endings){return Array.from({length:8},(_,id)=>id).every(id=>endings.includes(id))}
+export function recordFailure(state,id){if(!Number.isInteger(id)||id<0||id>7)return false;if(!state.endings.includes(id))state.endings.push(id);if(hasAllFailures(state.endings)&&!state.horrorUnlocked){state.horrorUnlocked=true;return true}return false}
+
+export function migrateStoredAdventure(stored){if(!stored||typeof stored!=='object')return stored;const copy={...stored,done:{...stored.done}};if(copy.stage==='food')copy.stage='moon';copy.moonSolved=!!(copy.moonSolved||copy.foodSolved||copy.done.food);if(copy.done.food)copy.done.moon=true;delete copy.foodSolved;delete copy.done.food;return copy}
+export function hasPlayedMarketing(state){return!!(state.marketingPlayed||state.done?.marketing||state.endings?.length)}
+export function promptMarketingReplay(ctx){ctx.modal('营销房间','重新玩一遍，寻找另一个结局？',[{label:'重新玩一遍',action:()=>ctx.navigate('marketing')},{label:'不玩了',action:()=>{}}])}

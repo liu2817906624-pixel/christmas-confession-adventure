@@ -1,0 +1,42 @@
+.decision-list .decision-button{display:grid;grid-template-columns:2.2rem 1fr;gap:5px 14px;align-items:center;background:linear-gradient(105deg,#fff9e6,#fffbef 75%,#f0e0bf);border:1px solid #ad8a62;border-left:5px solid #91374a;box-shadow:inset 0 0 0 3px #fff9e9,0 3px 0 #79524242;color:#4b2934;padding:14px 17px;text-align:left}
+.decision-list .decision-button strong{display:grid;place-items:center;border:1px solid #eac385;outline:2px solid #904055;background:#85394b;color:#fff2cf;width:2rem;height:2rem;font:bold 1.25rem Georgia;margin:0;grid-row:span 2}
+.decision-button .decision-label{font-size:clamp(1.12rem,2.3vw,1.42rem);font-weight:750;line-height:1.45;color:#492837}
+.decision-list .decision-button small{grid-column:2;display:flex;gap:4px 8px;flex-wrap:wrap;margin:0}
+.affinity-chip{padding:1px 5px;font:600 .8rem/1.5 system-ui;border-radius:3px}.affinity-chip.loss{background:#f5e1dc;color:#803c3c}.affinity-chip.gain{background:#e0ebda;color:#31573e}
+.decision-list .decision-button:is(:hover,:focus-visible){outline:2px solid #a87c38;outline-offset:2px;background:#fff4d6}
+.retro-shop-window .shop-city{max-height:none}.street-bulb{animation:street-glow 2.4s ease-in-out infinite alternate}@keyframes street-glow{to{opacity:.56}}
+.bad-ending .bad-ending-art{display:block;width:100%;max-width:760px;height:auto;max-height:none;margin:12px auto 18px;border:5px double #ddbd82;background:#211924;box-shadow:0 5px 12px #30142342}
+.bad-ending .window-icon{display:none}.bad-ending h2{margin:.4em 0;color:#632d42}.bad-ending p{max-width:38em;margin:1em auto 1.6em;text-align:left;line-height:1.9}
+@media(prefers-reduced-motion:reduce){.street-bulb{animation:none}}
+
+.retro-shop-window .shop-live-sign {
+  padding: 5px 12px;
+  font: 700 clamp(.82rem, 2vw, 1.04rem)/1.5 system-ui, sans-serif;
+  letter-spacing: .08em;
+}
+.shop-choice-scene { animation: shop-scene-in .4s ease-out both; }
+.shop-motion { transform-box: fill-box; transform-origin: center bottom; }
+.shop-bounce { animation: shop-hop 1.5s ease-in-out infinite; }
+.shop-waddle { animation: shop-stroll 2.6s ease-in-out infinite alternate; }
+.shop-reluctant { animation: shop-sulk 2.6s ease-in-out infinite; }
+.shop-skid { animation: shop-slip 2.8s ease-in-out infinite; }
+.shop-tilt { animation: shop-rock 1.9s ease-in-out infinite alternate; }
+.shop-popup { animation: shop-pop 3s var(--shop-delay) ease-in-out infinite; }
+
+@keyframes shop-scene-in { from{opacity:0} to{opacity:1} }
+@keyframes shop-hop { 15%{transform:translateY(-12px)} 37%{transform:translateY(0)} }
+@keyframes shop-stroll { from{transform:translateX(-12px) rotate(-2deg)} to{transform:translateX(12px) rotate(2deg)} }
+@keyframes shop-sulk { 45%{transform:translateX(-10px) rotate(-8deg)} 75%{transform:translateX(-10px) rotate(-8deg)} }
+@keyframes shop-slip { 28%{transform:translateX(32px) rotate(12deg)} 50%{transform:translateX(27px) rotate(-9deg)} 75%{transform:translateX(0) rotate(0)} }
+@keyframes shop-rock { from{transform:rotate(-5deg)} to{transform:rotate(5deg)} }
+@keyframes shop-pop { 0%,100%{transform:scale(.78);opacity:.78} 21%,85%{transform:scale(1);opacity:1} }
+@media(prefers-reduced-motion:reduce){.shop-choice-scene,.shop-motion{animation:none}}
+
+.comment-user .comment-avatar {
+  width:48px;
+  height:44px;
+  margin:0;
+  overflow:hidden;
+  background:#e9e4d2;
+}
+.comment-avatar svg {display:block;width:100%;height:100%}

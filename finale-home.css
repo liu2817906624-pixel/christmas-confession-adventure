@@ -1,0 +1,19 @@
+body.finale-home{background-color:#102c36;background-image:radial-gradient(ellipse at 20% 0,#275863 0,transparent 60%),repeating-linear-gradient(45deg,#ffffff03 0 1px,transparent 1px 12px);color:#f5e6c9}
+.finale-home .site-shell{background:#12343de8;border-color:#dfc28a;box-shadow:0 0 65px #e4c07938}
+.finale-home .panel,.finale-home .side-box,.finale-home .game-panel{background:linear-gradient(135deg,#234b50f5,#173841f7);border-color:#bca67e;color:#f3e6ca}
+.finale-home .hero{background:radial-gradient(ellipse at top,#527d7180,transparent 70%),#173d46;border-color:#c9b588}
+.finale-home .hero h1{color:#ffe9af;text-shadow:0 0 18px #f8c56655}
+.finale-home .panel-heading,.finale-home .box-title{background:linear-gradient(100deg,#915161,#573a55);color:#fff0d0;border-color:#dbbc85}
+.finale-home .nav{background:#2d5654;color:#ffe5bc;border-color:#beac80}
+.finale-home .guest-entry{background:#24484f;color:#f4e6cf;border-color:#8caa9a}
+.finale-home .subtle-note,.finale-home .guest-date{color:#c9d9d1}
+.finale-home{--word-rose:#ffc0d0;--word-violet:#dec4ff;--word-teal:#ade7df;--word-amber:#ffe0a2;--word-green:#c9edae;--word-blue:#bddfff}
+.finale-home .winter-lights{filter:brightness(1.7)}
+.finale-home-art{position:fixed;inset:0;z-index:1100;pointer-events:none;overflow:hidden}
+.finale-home-art canvas{width:100%;height:100%;display:block}
+.finale-light-curtain{position:absolute;inset:0 0 auto;height:100px;border-top:2px solid #b9b69480}
+.finale-light-curtain i{position:absolute;left:calc(var(--column)*2.78% + 1%);top:0;height:var(--drop);width:1px;background:#abc1aa77}
+.finale-light-curtain i:after{content:'';position:absolute;bottom:0;left:-3px;width:7px;height:11px;border-radius:45%;background:var(--tone);box-shadow:0 0 10px 3px var(--tone);animation:finale-bulb 3s var(--phase) ease-in-out infinite}
+@keyframes finale-bulb{50%{opacity:.5;box-shadow:0 0 5px var(--tone)}}
+.finale-whiteout{position:fixed;inset:0;z-index:20000;background:#fff;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.finale-light-curtain i:after{animation:none}}

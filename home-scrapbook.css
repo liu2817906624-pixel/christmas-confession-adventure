@@ -1,0 +1,113 @@
+/* Homepage ephemera: one album, one winter scene, one personal note. */
+.home-memory-album { padding: 8px 12px 14px; }
+.home-memory-album > .tiny-label { margin: 0 0 22px; letter-spacing: 2.5px; }
+.home-memory-album .memory-strip { counter-reset: keepsake-photo; gap: 19px; margin: 0 4px 6px; align-items: start; }
+.home-memory-album .polaroid {
+  counter-increment: keepsake-photo; padding: 7px 7px 15px; transform: none;
+  background: #fffbed; border: 1px solid #d5bd9c; box-shadow: 0 5px 0 -3px #d6c2a1, 0 10px 17px #46372e14;
+}
+.home-memory-album .polaroid:nth-child(2) { transform: translateY(-5px); }
+.home-memory-album .polaroid::before { width: 42px; height: 13px; left: calc(50% - 21px); top: -7px; transform: rotate(-2deg); background: repeating-linear-gradient(90deg, #c1b2986b 0 1px, #e4d7bb7a 1px 3px); }
+.home-memory-album .polaroid::after { content: '0' counter(keepsake-photo); position: absolute; bottom: 6px; right: 7px; font: 7px/1 Verdana, sans-serif; letter-spacing: 1px; color: #b49d83; }
+.home-memory-album .memory-art { height: auto; aspect-ratio: 4 / 3; border: 1px solid #e9dfcc; }
+.home-memory-album .polaroid p { margin: 11px 2px 0; color: #7d6357; font-size: 10px; line-height: 1.7; }
+.christmas-keepsake { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 28px; padding: 13px 12px 18px; }
+.christmas-window {
+  position: relative; margin: 0; padding: 65px 15px 0; min-width: 0;
+  background: radial-gradient(ellipse at 50% 50%, #f5e8c68c, transparent 72%);
+}
+.christmas-window-trim { position: absolute; top: -8px; left: 4%; width: 92%; height: 109px; object-fit: contain; z-index: 2; pointer-events: none; filter: drop-shadow(0 4px 2px #57372e25); }
+.winter-postcard { position: relative; width: 100%; max-width: 294px; margin: 0 auto; padding: 12px 11px 11px; background: #fcf5e3; border: 5px double #baa17a; box-shadow: 0 0 0 1px #ecdbb5, 3px 7px 15px #4a342926; }
+.winter-postcard-scene { display: block; width: 100%; height: clamp(120px, 14vw, 172px); object-fit: contain; background: #fffefb; border: 1px solid #ded7c8; }
+.winter-postcard .winter-caption { margin: 10px -3px 0; font-size: 9px; line-height: 1.8; letter-spacing: .5px; text-align: center; color: #8d755e; }
+.postcard-pin { position: absolute; top: 10px; right: 8px; font-size: 12px; color: #c6a561; z-index: 1; }
+.christmas-mantel { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 20px; min-height: 112px; padding: 0 0 12px; margin: -8px -6px 0; }
+.christmas-mantel::after { content: ''; position: absolute; inset: auto 1% 8px; height: 7px; background: linear-gradient(#dec8a4, #a98a67 48%, #6c624e 52%, #bca581); box-shadow: 0 6px 11px #4b38231a; border-radius: 1px; }
+.christmas-mantel img { position: relative; z-index: 1; object-fit: contain; max-width: 29%; }
+.christmas-mantel .mantel-friends { width: 57px; height: 66px; padding: 3px; background: #fffef9; border: 1px solid #c8b391; transform: rotate(-4deg); margin-bottom: 3px; box-shadow: 2px 2px #c9b79977; }
+.christmas-mantel .mantel-tree { width: 78px; height: 100px; }
+.christmas-mantel .mantel-candles { width: 59px; height: 69px; }
+.window-dust { position: absolute; font: 18px Georgia, serif; color: #c2a775; pointer-events: none; }
+.dust-one { top: 130px; left: 2px; }
+.dust-two { bottom: 86px; right: -2px; font-size: 13px; }
+.christmas-note { position: relative; min-width: 0; padding: 20px 18px 17px; border: 1px solid #cdb99b; background: linear-gradient(105deg, #f7ebd6 0, #fffaf0 12%, #fffdf6 60%, #f5e9d2); color: #715448; box-shadow: 0 0 0 3px #fff8e73b, 3px 7px 17px #2f28251c; }
+.note-paper-edge { position: absolute; width: 48px; height: 17px; top: -9px; left: calc(50% - 24px); background: repeating-linear-gradient(90deg, #b4ad9069 0 1px, #d5caac9c 1px 3px); transform: rotate(3deg); }
+.christmas-note .note-greeting { display: block; width: 100%; max-width: 248px; height: 99px; object-fit: contain; margin: 0 auto; background: #fffdf8; }
+.note-rule { display: flex; align-items: center; gap: 12px; justify-content: center; margin: 12px 8px 19px; color: #b8956c; font: 11px Georgia, serif; white-space: nowrap; }
+.note-rule::before, .note-rule::after { content: ''; height: 1px; flex: 1; background: #d9c8ab; }
+.christmas-note .christmas-handwritten { display: block; padding: 0 4px; font: 13px/2.15 Georgia, 'Songti SC', serif; color: #715448; }
+.christmas-handwritten p { margin: 0; }
+.christmas-note .red-text { color: #a94151; }
+.note-signature { position: relative; padding: 13px 6px 0 67px; min-height: 78px; text-align: right; }
+.note-signature span { display: block; font: italic 9px/1.8 Georgia, serif; color: #a28c70; }
+.note-signature strong { display: block; font: italic 26px/1.6 Georgia, serif; color: #835651; font-weight: normal; }
+.note-signature img { position: absolute; width: 57px; height: 57px; object-fit: contain; bottom: 0; left: 0; }
+.christmas-stamp-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; padding-top: 17px; margin-top: 16px; border-top: 1px dashed #c9b99e; }
+.christmas-stamp { display: grid; place-items: center; min-width: 0; height: 88px; padding: 8px; background: #fffefa; outline: 1px dashed #c4b18e; outline-offset: -4px; box-shadow: 1px 2px 3px #8d77541a; }
+.christmas-stamp img { display: block; width: 100%; height: 69px; object-fit: contain; }
+.visitor-keepsake { margin-top: 2px; padding: 14px 11px 12px; border: 1px solid #bb9e7b; background: #f1e7ce; box-shadow: inset 0 0 0 3px #fff6e36b; }
+.visitor-keepsake > .tiny-label { font-size: 8px; letter-spacing: 1.8px; }
+.visitor-keepsake .visitor-counter { margin: 9px 0 11px; padding: 6px 3px; }
+.visitor-keepsake .side-badge { color: #766745; background: #f8f0d8; margin-top: 6px; font-size: 7px; line-height: 1.6; letter-spacing: .8px; }
+.vintage-badge-cabinet { display: block; margin-top: 14px; padding: 13px 10px 14px; border: 1px solid #c4ac89; background: #efe5cc; box-shadow: inset 0 0 0 3px #fff8e33b; }
+.badge-cabinet-heading { display: block; text-align: center; font: 7px/1.8 Verdana, sans-serif; letter-spacing: 1.3px; color: #8d765d; margin-bottom: 11px; }
+.badge-cabinet-grid { display: grid; gap: 6px; justify-items: center; }
+.badge-cabinet-grid > span { display: grid; place-items: center; width: min(166px, 100%); padding: 4px; background: #fff8e6; border: 1px solid #cdb999; line-height: 0; }
+.badge-cabinet-grid img { display: block; width: 150px; max-width: 100%; height: auto; max-height: 40px; object-fit: contain; }
+.room-verse { display: block; text-align: center; font: italic 16px/1.95 Georgia, serif; color: inherit; padding: 8px 0; }
+.night-mode .home-memory-album > .tiny-label { color: #d5dccd; }
+.night-mode .home-memory-album .polaroid { box-shadow: 0 5px 0 -3px #958b79, 0 9px 20px #0716294a; }
+.night-mode .christmas-window { background: radial-gradient(ellipse at 50% 47%, #6f9ca934, transparent 74%); }
+.night-mode .winter-postcard { box-shadow: 0 0 0 1px #d5cfb65c, 3px 7px 18px #08182d55; }
+.night-mode .window-dust { color: #d4e8d7; }
+.night-mode .christmas-note .christmas-handwritten { color: #715448; }
+.night-mode .christmas-note .red-text { color: #a94151; }
+.night-mode .visitor-keepsake, .night-mode .vintage-badge-cabinet { background: #20384a; border-color: #879c9d; box-shadow: inset 0 0 0 3px #a1b8b416; }
+.night-mode .visitor-keepsake .side-badge { background: #304a58; border-color: #8c9c91; color: #d8dec6; }
+.night-mode .badge-cabinet-heading { color: #d1d9c9; }
+.night-mode .badge-cabinet-grid > span { border-color: #718f94; background: #2d4858; }
+.blood-moon-mode .home-memory-album .polaroid { box-shadow: 0 5px 0 -3px #8d5f61, 0 9px 20px #15051355; }
+.blood-moon-mode .christmas-window-trim { filter: hue-rotate(315deg) saturate(.8) drop-shadow(5px 2px #a4537344); }
+.blood-moon-mode .christmas-window { background: radial-gradient(ellipse at 50% 40%, #9a3b6d40, transparent 74%); }
+.blood-moon-mode .christmas-note { background: linear-gradient(105deg, #ccb5b0, #f0ddd1 18%, #ebd3cb 80%, #cbb0ac); border-color: #a9777c; }
+.blood-moon-mode .christmas-note .christmas-handwritten { color: #67414b; }
+.blood-moon-mode .visitor-keepsake, .blood-moon-mode .vintage-badge-cabinet { background: #33202f; border-color: #965d75; box-shadow: inset 0 0 0 3px #c49a9a14; }
+.blood-moon-mode .visitor-keepsake .side-badge, .blood-moon-mode .badge-cabinet-grid > span { background: #493044; border-color: #965d75; color: #edc6bd; }
+.blood-moon-mode .badge-cabinet-heading { color: #ddb3bd; }
+@media (max-width: 900px) {
+  .christmas-keepsake { gap: 18px; padding-inline: 2px; }
+  .christmas-window { padding-inline: 6px; }
+  .christmas-note { padding-inline: 13px; }
+  .christmas-mantel { gap: 10px; }
+  .christmas-note .christmas-handwritten { font-size: 12px; }
+  .christmas-note .note-greeting { height: 86px; }
+  .christmas-stamp-strip { gap: 7px; }
+  .christmas-stamp { padding: 6px; height: 78px; }
+  .christmas-stamp img { height: 61px; }
+  .home-memory-album { padding-inline: 3px; }
+  .home-memory-album .memory-strip { gap: 13px; }
+  .home-memory-album .polaroid p { font-size: 9px; }
+}
+@media (max-width: 660px) {
+  .visitor-keepsake, .vintage-badge-cabinet { display: none; }
+  .home-memory-album > .tiny-label { font-size: 8px; letter-spacing: 1.4px; }
+}
+@media (max-width: 560px) {
+  .christmas-keepsake { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 2px 8px 14px; }
+  .christmas-window { width: 100%; max-width: 328px; margin-inline: auto; padding-top: 58px; }
+  .christmas-window-trim { height: 104px; }
+  .winter-postcard-scene { height: 176px; }
+  .christmas-mantel { margin-top: -5px; }
+  .christmas-note { width: 100%; max-width: 350px; margin-inline: auto; padding: 21px 19px 18px; }
+  .christmas-note .christmas-handwritten { font-size: 13px; }
+  .christmas-note .note-greeting { height: 100px; }
+  .christmas-stamp-strip { gap: 13px; }
+  .christmas-stamp { height: 91px; }
+  .christmas-stamp img { height: 73px; }
+  .home-memory-album { padding: 8px 0 8px; }
+  .home-memory-album .memory-strip { gap: 10px; margin-inline: 0; }
+  .home-memory-album .polaroid { padding: 4px 4px 13px; }
+  .home-memory-album .polaroid p { font-size: 8px; line-height: 1.7; margin: 9px 0 0; }
+  .home-memory-album .polaroid::before { width: 29px; height: 11px; left: calc(50% - 14px); }
+  .home-memory-album .polaroid::after { font-size: 5px; bottom: 4px; right: 4px; }
+}

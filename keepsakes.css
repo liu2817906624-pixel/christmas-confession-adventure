@@ -1,0 +1,23 @@
+button.keepsake-sticker,button.touchable{appearance:none;border:0;padding:0;background:transparent;color:inherit;font:inherit;line-height:0;cursor:pointer}
+.keepsake-sticker{flex:none}.keepsake-sticker img{display:block}.touchable img{max-width:100%}
+:is(.touchable,.keepsake-sticker):focus-visible{outline:2px dashed #c48b50;outline-offset:2px}
+@media(hover:hover){:is(.touchable,.keepsake-sticker):hover img{filter:drop-shadow(0 1px 4px #e1b353)}}
+.keepsake-fx{position:fixed;z-index:15000;pointer-events:none;font: bold 15px/1 Georgia,serif;color:#fff2bf;text-shadow:0 1px 2px #753d45;user-select:none}
+.keepsake-fx[data-tone=snow],.keepsake-fx[data-tone=bubble],.keepsake-fx[data-tone=moon]{color:#d9f9ff;text-shadow:0 1px 3px #265775}
+.keepsake-fx[data-tone=glitch]{color:#ff9ea3;text-shadow:2px 1px #591934}
+.keepsake-sprite img{display:block;width:32px;height:32px;margin:-16px;object-fit:contain;filter:drop-shadow(0 2px 3px #271a3255)}
+.snow-ending-title .touchable,.horror-title .touchable{pointer-events:auto;position:relative;z-index:2}
+.ending-medallion img{width:34px;height:34px}.heart-ending-masthead .ending-medallion{position:relative;z-index:3}
+@media(prefers-reduced-motion:no-preference){.moon-block-lit{animation:lunar-ink .48s ease-out}@keyframes lunar-ink{35%{text-shadow:0 0 9px white,0 0 18px #94e4e8}}}
+.winter-postcard>.touchable{display:block;width:100%}
+.christmas-stamp{position:relative}
+.christmas-stamp.postmarked:after{content:"DEC 25";position:absolute;right:1px;bottom:5px;padding:4px;border:2px double currentColor;border-radius:50%;font:bold 10px/1 Georgia,serif;letter-spacing:.1em;color:#9a4545;transform:rotate(-16deg);pointer-events:none}
+.postcard-land,.wallpaper-glow,.town-far{transition:filter .8s,opacity .8s}
+.harbor-lit .postcard-land{filter:brightness(1.23) saturate(1.25)}
+.harbor-lit .postcard-lights i{color:#ffe694;text-shadow:0 0 16px #ffb457}
+.moonlit .wallpaper-glow{filter:brightness(1.5);opacity:.95}
+.moonlit .town-far{filter:brightness(1.35) hue-rotate(9deg)}
+.signal-lost #horror-world{filter:contrast(1.32) grayscale(.65)}
+.signal-lost .horror-commerce{filter:drop-shadow(4px 1px #ec6174)}
+.heart-ending-masthead .ending-medallion{position:absolute;bottom:1px;left:calc(50% - 17px)}
+.heart-ending-masthead .ending-medallion{pointer-events:auto}
