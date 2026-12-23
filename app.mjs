@@ -1,18 +1,18 @@
-import {mountPostcard} from './postcard-ending.mjs?v=63';
-import {christmasEnvelope} from './christmas-envelope.mjs?v=63';
-import {startTextColors,setDynamicHighlightNames} from './colored-words.mjs?v=63';
-import {bingoFigureMarkup} from './bingo-viewer.mjs?v=63';
-import {heroChrome,stageChrome,homeChristmasArt,createFestivalExperience} from './festival.mjs?v=63';
-import {playEffect} from './festival-audio.mjs?v=63';
-import {CONTENT,CHAPTERS} from './core.mjs?v=63';
-import {mountPacking,mountMaze,mountSea,mountPiano,mountMarketing} from './games.mjs?v=63';
-import {STORAGE_KEY,createInitialState,resetAdventureState,navigationItems,migrateStoredAdventure} from './story-state.mjs?v=63';
-import {playNameTheft,playMazeCrash,syncLostSleigh,clearStoryEffects} from './story-effects.mjs?v=63';
-import {createMusicPlayer} from './music.mjs?v=63';
-import {trackForScene} from './soundtrack.mjs?v=63';
-import {pageTheme,homeGiftRoute,homeEnvelopeRoute} from './ending-progress.mjs?v=63';
-import {applyRecoveryRequest} from './recovery.mjs?v=63';
-import {initConfessionProfile,getProfile,saveProfile,setRecipientName,getRecipient,getDisplayRecipient,getSender,buildPostcardParagraphs,buildShareUrl,cleanContactUrl} from './confession-config.mjs?v=63';
+import {mountPostcard} from './postcard-ending.mjs?v=64';
+import {christmasEnvelope} from './christmas-envelope.mjs?v=64';
+import {startTextColors,setDynamicHighlightNames} from './colored-words.mjs?v=64';
+import {bingoFigureMarkup} from './bingo-viewer.mjs?v=64';
+import {heroChrome,stageChrome,homeChristmasArt,createFestivalExperience} from './festival.mjs?v=64';
+import {playEffect} from './festival-audio.mjs?v=64';
+import {CONTENT,CHAPTERS} from './core.mjs?v=64';
+import {mountPacking,mountMaze,mountSea,mountPiano,mountMarketing} from './games.mjs?v=64';
+import {STORAGE_KEY,createInitialState,resetAdventureState,navigationItems,migrateStoredAdventure} from './story-state.mjs?v=64';
+import {playNameTheft,playMazeCrash,syncLostSleigh,clearStoryEffects} from './story-effects.mjs?v=64';
+import {createMusicPlayer} from './music.mjs?v=64';
+import {trackForScene} from './soundtrack.mjs?v=64';
+import {pageTheme,homeGiftRoute,homeEnvelopeRoute} from './ending-progress.mjs?v=64';
+import {applyRecoveryRequest} from './recovery.mjs?v=64';
+import {initConfessionProfile,getProfile,saveProfile,setRecipientName,getRecipient,getDisplayRecipient,getSender,buildPostcardParagraphs,buildShareUrl,cleanContactUrl} from './confession-config.mjs?v=64';
 
 const app = document.querySelector('#app'), sidebar = document.querySelector('#sidebar'), modalRoot = document.querySelector('#modal-root');
 const bootProfile = initConfessionProfile(window.location.href);
@@ -29,7 +29,7 @@ if(bootProfile.fromUrl && bootProfile.changed){
 if(!CHAPTERS.map(c=>c[0]).includes(state.stage)) state.stage = 'home';
 delete state.mazeCrashViewing;
 const musicPlayer = createMusicPlayer(()=>{ musicOn = musicPlayer.playing; updateMusic(); });
-let festival = null, cleanup = () => {}, toastTimer, musicOn = false, firstRender = true, previousFocus = null;
+let festival = null, cleanup = () => {}, toastTimer, musicOn = false, musicPausedForPiano = false, firstRender = true, previousFocus = null;
 let openingBusy = false, mazeCrashBusy = false, sceneController = null, openLetterNext = false;
 if(stored && !Object.hasOwn(stored,'sleighCrashed') && (['maze','packing','sea','piano','marketing','ending'].includes(stored.stage)||(stored.done?.packing||stored.done?.sea||stored.done?.piano||stored.done?.marketing||stored.done?.ending))) state.sleighCrashed = true;
 
@@ -77,7 +77,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 function nativeAlert(s,after=()=>{}){
-  modal('Christmas.exe · 1905',escapeHtml(s).replaceAll('\n','<br>'),[{label:'Continue',action:after}],'<div class="window-icon">!</div>');
+  modal('New York Post · Dec. 24, 1905',escapeHtml(s).replaceAll('\n','<br>'),[{label:'Continue',action:after}],'<div class="window-icon">✉</div>');
   modalRoot.querySelector('.retro-window').dataset.alert = 'true';
   modalRoot.querySelector('.window-close').onclick = () => { closeModal(); after(); };
 }
@@ -96,11 +96,11 @@ function updateCompletionControls(){
 
 function showCompensation(){
   const recipient = escapeHtml(getRecipient(state)||'Della'), sender = escapeHtml(getSender(state,'Jim'));
-  modal('The Watchmaker’s Card',`<b>Watchmaker:</b> "${recipient}, your letter is safe. Every corner you crossed with ${sender} belongs to this keepsake BINGO card."`,[{label:'Go to the Hearth →',action:()=>navigate('maze')},{label:'Stay here',action:()=>{}}],`<button class="bingo-card-link" id="show-bingo-card" type="button">${bingoFigureMarkup(CONTENT.originalBingo,{recipientName:getRecipient(state)||'Della'})}<span>✧ Tap to enlarge ✧</span></button>`);
+  modal('The Magi Keepsake Card',`<b>Broadway Watchmaker:</b> "${recipient}, the $21 platinum fob chain is wrapped. Every snowy step you and ${sender} took tonight is stamped upon this keepsake card."`,[{label:'Go to the Hearth →',action:()=>{state.done.ending=true;save();navigate('ending')}},{label:'Stay here',action:()=>{}}],`<button class="bingo-card-link" id="show-bingo-card" type="button">${bingoFigureMarkup(CONTENT.originalBingo,{recipientName:getRecipient(state)||'Della'})}<span>✧ Tap to enlarge ✧</span></button>`);
   modalRoot.querySelector('.retro-window').classList.add('reward-window');
   modalRoot.querySelector('#show-bingo-card').onclick = () => {
     playEffect('paper');
-    modal('1905 Keepsake BINGO Card','Column 2, Row 3 holds your gold watch stamp.',[{label:'Back',action:showCompensation}],bingoFigureMarkup(CONTENT.originalBingo,{large:true,recipientName:getRecipient(state)||'Della'}));
+    modal('Dillingham Keepsake Card','Column 2, Row 3 holds your Christmas Eve keepsake stamp.',[{label:'Back',action:showCompensation}],bingoFigureMarkup(CONTENT.originalBingo,{large:true,recipientName:getRecipient(state)||'Della'}));
     modalRoot.querySelector('.retro-window').classList.add('bingo-lightbox');
   };
 }
@@ -120,7 +120,7 @@ function complete(stage,message){
 }
 
 const ctx = {state,save,toast,modal,navigate,complete,burst,sound:playEffect,nativeAlert,nextGame,showCompensation,dismissModal:closeModal,setMusic:setMusicMode,toggleMusic:musicToggle,isMusicAudible:()=>musicPlayer.audible};
-function musicToggle(){ musicPlayer.toggle(); musicOn = musicPlayer.playing; updateMusic(); }
+function musicToggle(){ musicPausedForPiano = false; musicPlayer.toggle(); musicOn = musicPlayer.playing; updateMusic(); }
 function setMusicMode(track,autoplay=true){ musicPlayer.set(track,autoplay); musicOn = musicPlayer.playing; updateMusic(); }
 function updateMusic(){
   const progress = document.querySelector('#music-progress'), stamp = document.querySelector('#music-elapsed'), seconds = Math.floor(musicPlayer.elapsed);
@@ -148,11 +148,11 @@ function renderSidebar(){
   const active = state.stage, links = navigationItems(state);
   const displayName = escapeHtml(getDisplayRecipient(state,'Della'));
   const defaultGuestName = escapeHtml(getRecipient(state)||'Della');
-  sidebar.innerHTML = `<section class="side-box"><h2 class="box-title">About This Flat</h2><div class="side-content"><img class="profile-sticker" src="assets/goodies.gif" alt="Festive holiday basket"><p class="profile-name">Dear, <span data-recipient-name>${displayName}</span><span style="color:#bc7d75;font-size:15px"> ♡</span></p><p class="profile-description">Rent: $8 a week.<br>Warmth: priceless.</p><div class="online">NEW YORK · 1905</div><button type="button" class="side-share-btn" id="side-customizer">♡ Craft Your Own Magi Gift Link</button></div></section><section class="side-box"><h2 class="box-title">Chapters</h2><div class="side-content side-links">${links.map(([id,t,i])=>`<button data-nav="${id}" class="${active===id||id==='maze'&&['packing','sea','piano','marketing'].includes(active)?'active':''}"><span>${i}</span>${t}</button>`).join('')}</div></section><section class="side-box music-panel"><h2 class="box-title">♫ Music Box</h2><div class="side-content"><div class="music-display">♪ <span id="music-title">Jingle Bells</span><br>──────────── ♫ ─<br><span id="music-caption">1857 PUBLIC DOMAIN · LOOP</span></div><div class="music-position"><progress id="music-progress" aria-label="Playback progress" max="1" value="0"></progress><span id="music-elapsed">0:00</span></div><div class="music-controls"><button id="music-prev" aria-label="Restart">↶</button><button id="music-play" aria-label="Play music">▶</button><button id="music-stop" aria-label="Stop music">■</button><span class="music-state" id="music-status">PAUSED</span></div></div></section><section class="side-box"><h2 class="box-title">Wish Board</h2><div class="side-content"><form id="guest-form"><textarea class="guest-input" aria-label="Wish note" maxlength="280" placeholder="Leave a Christmas wish..." required></textarea><input class="guest-name" aria-label="Your name" maxlength="24" placeholder="Name" value="${defaultGuestName}" required><button class="primary-button small-button" style="width:100%">Pin Wish ♡</button></form><div id="guest-entries">${state.guestbook.slice(-2).reverse().map(g=>`<div class="guest-entry"><strong>${escapeHtml(g.name)}</strong><div class="guest-date">${escapeHtml(g.date)}</div>${escapeHtml(g.message)}</div>`).join('')}<div class="guest-entry"><strong>Jim</strong><div class="guest-date">DEC 24 · 1905</div>Keep the stove warm until I am home.</div></div><p class="subtle-note" style="font-size:9px">Saved locally on this device</p></div></section><div class="center visitor-keepsake"><span class="tiny-label">YOU ARE VISITOR NO.</span><div class="visitor-counter"><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span></div><div class="side-badge">✧ HANDMADE WITH LOVE ✧</div><div class="side-badge">800 × 600 · FOREVER IN MY HEART</div></div>`;
+  sidebar.innerHTML = `<section class="side-box"><h2 class="box-title">About This Flat</h2><div class="side-content"><img class="profile-sticker" src="assets/goodies.gif" alt="Festive holiday basket"><p class="profile-name">Dear, <span data-recipient-name>${displayName}</span><span style="color:#bc7d75;font-size:15px"> ♡</span></p><p class="profile-description">Rent: $8 a week.<br>Warmth: priceless.</p><div class="online">NEW YORK · 1905</div><button type="button" class="side-share-btn" id="side-customizer">♡ Craft Your Own Magi Gift Link</button></div></section><section class="side-box"><h2 class="box-title">Chapters</h2><div class="side-content side-links">${links.map(([id,t,i])=>`<button data-nav="${id}" class="${active===id||id==='maze'&&['packing','sea','piano','marketing'].includes(active)?'active':''}"><span>${i}</span>${t}</button>`).join('')}</div></section><section class="side-box music-panel"><h2 class="box-title">♫ Music Box</h2><div class="side-content"><div class="music-display">♪ <span id="music-title">O Christmas Tree (1824)</span><br>──────────── ♫ ─<br><span id="music-caption">U.S. ARMY BAND · PUBLIC DOMAIN</span></div><div class="music-position"><progress id="music-progress" aria-label="Playback progress" max="1" value="0"></progress><span id="music-elapsed">0:00</span></div><div class="music-controls"><button id="music-prev" aria-label="Restart">↶</button><button id="music-play" aria-label="Play music">▶</button><button id="music-stop" aria-label="Stop music">■</button><span class="music-state" id="music-status">PAUSED</span></div></div></section><section class="side-box"><h2 class="box-title">Wish Board</h2><div class="side-content"><form id="guest-form"><textarea class="guest-input" aria-label="Wish note" maxlength="280" placeholder="Leave a Christmas wish..." required></textarea><input class="guest-name" aria-label="Your name" maxlength="24" placeholder="Name" value="${defaultGuestName}" required><button class="primary-button small-button" style="width:100%">Pin Wish ♡</button></form><div id="guest-entries">${state.guestbook.slice(-2).reverse().map(g=>`<div class="guest-entry"><strong>${escapeHtml(g.name)}</strong><div class="guest-date">${escapeHtml(g.date)}</div>${escapeHtml(g.message)}</div>`).join('')}<div class="guest-entry"><strong>Jim</strong><div class="guest-date">DEC 24 · 1905</div>Keep the stove warm until I am home.</div></div><p class="subtle-note" style="font-size:9px">Saved locally on this device</p></div></section><div class="center visitor-keepsake"><span class="tiny-label">YOU ARE VISITOR NO.</span><div class="visitor-counter"><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span></div><div class="side-badge">✧ HANDMADE WITH LOVE ✧</div><div class="side-badge">800 × 600 · FOREVER IN MY HEART</div></div>`;
   sidebar.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>navTo(b.dataset.nav));
   sidebar.querySelector('#side-customizer').onclick = openShareModal;
   sidebar.querySelector('#music-play').onclick = musicToggle;
-  sidebar.querySelector('#music-stop').onclick = () => { musicOn=false; musicPlayer.pause(); updateMusic(); };
+  sidebar.querySelector('#music-stop').onclick = () => { musicPausedForPiano=false; musicOn=false; musicPlayer.pause(); updateMusic(); };
   sidebar.querySelector('#music-prev').onclick = () => { musicPlayer.restart(); musicOn=true; updateMusic(); };
   updateMusic();
   sidebar.querySelector('#guest-form').onsubmit = e => { e.preventDefault(); leaveWish(sidebar.querySelector('.guest-name').value,sidebar.querySelector('.guest-input').value); };
@@ -179,7 +179,7 @@ function renderHome(){
   const recRaw = getRecipient(state)||'Della', recDisplay = escapeHtml(getDisplayRecipient(state,'Della'));
   const postTag = escapeHtml(`FOR ${recRaw.toUpperCase()}`);
   const finished = !!state.done.ending;
-  app.innerHTML = header()+`<article class="panel"><h2 class="panel-heading">♫ One Dollar and Eighty-Seven Cents <span class="post-date">DEC. 24 / ${postTag}</span></h2><div class="post-intro">Dear <span class="red-text" data-recipient-name>${recDisplay}</span>,<br>Tomorrow is Christmas, and only <span class="red-text">$1.87</span> rests on the table.<br>Past the snowy window lies <span class="blue-text">Broadway</span>—and a <span class="green-text">gift worthy of Jim’s watch</span>.</div>${state.stolen&&!state.done.marketing&&!finished?'':christmasEnvelope({hasEndings:finished,opened:finished,recipientName:recRaw})}<div class="gift-caption">${finished?'✦ Unseal the hearth letter again anytime. ✦':'✧ A quiet parcel waits beneath the wax seal ✧'}</div><div class="center"><button class="primary-button" id="start-gift">${finished?'Open the Letter':state.stolen?'Continue Broadway':'Begin Christmas Eve'} →</button></div><p class="subtle-note">Turn on the music box for Jingle Bells (1857).</p><div class="divider">✦ ♡ ✦</div><section class="home-memory-album" aria-label="Dillingham keepsakes"><p class="tiny-label center">THREE TINY KEEPSAKES</p><div class="memory-strip">${[0,1,2].map(n=>`<div class="polaroid">${art(n)}<p>${['$1.87 Pennies',"Della's Hair","Jim's Watch"][n]}</p></div>`).join('')}</div></section></article><article class="panel"><h2 class="panel-heading">☆ A Note by the Hearth</h2>${homeChristmasArt(state)}</article>`;
+  app.innerHTML = header()+`<article class="panel"><h2 class="panel-heading">♫ One Dollar and Eighty-Seven Cents <span class="post-date">DEC. 24 / ${postTag}</span></h2><div class="post-intro">Dear <span class="red-text" data-recipient-name>${recDisplay}</span>,<br>Tomorrow is Christmas, and only <span class="red-text">$1.87</span> rests on the table.<br>Past the snowy window lies <span class="blue-text">Broadway</span>—and a <span class="green-text">gift worthy of Jim’s watch</span>.</div>${state.stolen&&!state.done.marketing&&!finished?'':christmasEnvelope({hasEndings:finished,opened:finished,recipientName:recRaw})}<div class="gift-caption">${finished?'✦ Unseal the hearth letter again anytime. ✦':'✧ A quiet parcel waits beneath the wax seal ✧'}</div><div class="center"><button class="primary-button" id="start-gift">${finished?'Open the Letter':state.stolen?'Continue Broadway':'Begin Christmas Eve'} →</button></div><p class="subtle-note">Turn on the music box for 19th-century Christmas carols.</p><div class="divider">✦ ♡ ✦</div><section class="home-memory-album" aria-label="Dillingham keepsakes"><p class="tiny-label center">THREE TINY KEEPSAKES</p><div class="memory-strip">${[0,1,2].map(n=>`<div class="polaroid">${art(n)}<p>${['$1.87 Pennies',"Della's Hair","Jim's Watch"][n]}</p></div>`).join('')}</div></section></article><article class="panel"><h2 class="panel-heading">☆ A Note by the Hearth</h2>${homeChristmasArt(state)}</article>`;
   app.querySelector('#start-gift').onclick = () => { const target = homeGiftRoute(state); target==='identity'?identity():navigate(target); };
   const envelopeButton = app.querySelector('#open-envelope');
   if(envelopeButton) envelopeButton.onclick = () => {
@@ -273,7 +273,7 @@ async function beginNameTheft(){
     });
     if(!finished||controller.signal.aborted) return;
     renderSidebar(); syncLostSleigh(state);
-    nativeAlert(`A winter post sleigh carried off ${stolenName}'s letter!\nMatch the nine keepsakes to follow its trail down Broadway.`,()=>navigate('memories'));
+    nativeAlert(`A Broadway sleigh gust swept ${stolenName}'s card past the silent vestibule letter-box!\nUncover all nine Dillingham keepsakes before the shops close.`,()=>navigate('memories'));
   }finally{ if(sceneController===controller){sceneController=null;openingBusy=false} }
 }
 
@@ -288,7 +288,7 @@ async function firstMazeCrash(){
 
 function resetWebsite(){
   sceneController?.abort(); sceneController=null; openingBusy=false; mazeCrashBusy=false; cleanup(); cleanup=()=>{};
-  musicPlayer.set('greeting',false); musicOn=false; clearTimeout(toastTimer);
+  musicPlayer.set('greeting',false); musicOn=false; musicPausedForPiano=false; clearTimeout(toastTimer);
   document.querySelector('#toast').textContent=''; document.querySelector('#toast').classList.remove('visible');
   document.querySelectorAll('.sparkle').forEach(el=>el.remove());
   clearStoryEffects(); document.querySelector('.site-shell').inert=false; closeModal();
@@ -297,8 +297,41 @@ function resetWebsite(){
 }
 
 function gameFrame(kicker,title,copy){
-  app.innerHTML = header()+`<section class="game-panel"><div class="chapter-top"><div class="chapter-kicker">${kicker}</div><h2 class="chapter-title">${title}</h2><p class="chapter-copy no-margin">${copy}</p></div>${stageChrome(state.stage)}<div id="game-root"></div></section>`;
+  const isMaze = state.stage==='maze';
+  app.innerHTML = header()+`<section class="game-panel"><div class="chapter-top"><div class="chapter-heading"><div class="chapter-kicker">${kicker}</div><h2 class="chapter-title">${title}</h2><p class="chapter-copy no-margin">${copy}</p></div><button type="button" class="tutor-pass-btn" id="tutor-pass-btn" title="Marker shortcut: clear this stage in one click"><span class="tutor-pass-tag">TUTOR ONLY</span><span class="tutor-pass-label">${isMaze?'Pass All → Finale':'Pass Stage →'}</span></button></div>${stageChrome(state.stage)}<div id="game-root"></div></section>`;
   return app.querySelector('#game-root');
+}
+
+function tutorPassCurrentStage(stage){
+  sceneController?.abort(); sceneController = null; openingBusy = false; mazeCrashBusy = false; closeModal();
+  state.stolen = true; state.sleighCrashed = true;
+  if(stage==='memories'){
+    state.memoryFaces = [0,1,2,3,4,5,6,7,8]; state.done.memories = true; state.mazePos = {x:2,y:9};
+    save(); burst('✧'); toast('✓ Chapter I cleared (Tutor) → Snowy Broadway'); navigate('maze'); return;
+  }
+  if(stage==='packing'){
+    state.done.memories = true; state.done.packing = true; state.mazePos = {x:2,y:12};
+    save(); burst('✧'); toast('✓ Room 01 cleared (Tutor) → Broadway Rush'); navigate('sea'); return;
+  }
+  if(stage==='sea'){
+    state.done.memories = true; state.done.packing = true; state.done.sea = true; state.mazePos = {x:2,y:17};
+    save(); burst('✧'); toast('✓ Room 02 cleared (Tutor) → Music Box'); navigate('piano'); return;
+  }
+  if(stage==='piano'){
+    state.done.memories = true; state.done.packing = true; state.done.sea = true; state.done.piano = true; state.mazePos = {x:2,y:22};
+    save(); burst('✧'); toast('✓ Room 03 cleared (Tutor) → Magi’s Dilemma'); navigate('marketing'); return;
+  }
+  if(stage==='marketing'){
+    state.done.memories = true; state.done.packing = true; state.done.sea = true; state.done.piano = true;
+    state.marketingPlayed = true; state.done.marketing = true; state.done.ending = true; state.mazePos = {x:12,y:22};
+    save(); burst('✧'); toast('✓ Room 04 cleared (Tutor) → The Wisest Gifts'); navigate('ending'); return;
+  }
+  if(stage==='maze'){
+    state.memoryFaces = [0,1,2,3,4,5,6,7,8];
+    state.done.memories = true; state.done.packing = true; state.done.sea = true; state.done.piano = true;
+    state.marketingPlayed = true; state.done.marketing = true; state.done.ending = true; state.mazePos = {x:12,y:22};
+    save(); burst('✧'); toast('✓ All Broadway rooms cleared (Tutor) → The Wisest Gifts'); navigate('ending');
+  }
 }
 
 function renderMemories(){
@@ -349,15 +382,18 @@ function renderEnding(){
 function navigate(stage,scroll=true){
   if(!CHAPTERS.map(c=>c[0]).includes(stage)) stage = 'home';
   festival?.change(stage); cleanup(); cleanup = () => {}; closeModal();
+  if(stage!=='piano' && musicPausedForPiano){ musicPausedForPiano = false; musicOn = true; }
   state.stage = stage; syncTheme(stage); save(); renderSidebar();
   if(stage==='home') renderHome();
   if(stage==='memories') renderMemories();
   if(stage==='maze') cleanup = mountMaze(gameFrame('CHAPTER II / BROADWAY','Snowfall Over Broadway','Clear the four starred rooms to unlock the Dillingham Hearth.'),ctx);
-  if(stage==='packing') cleanup = mountPacking(gameFrame('ROOM 01 / GIFT CASE',"Della's Gift & Dressing Case",'Every keepsake fits inside its own velvet corner.'),ctx);
+  if(stage==='packing') cleanup = mountPacking(gameFrame('ROOM 01 / GIFT CASE',"Della's Gift & Dressing Case",'Pack winter attire and Dillingham keepsakes inside the $8 flat.'),ctx);
   if(stage==='sea') cleanup = mountSea(gameFrame('ROOM 02 / BROADWAY RUSH','Hurrying Down Snowy Broadway','Reach the Watch Shop before the closing bell chimes.'),ctx);
   if(stage==='piano') cleanup = mountPiano(gameFrame('ROOM 03 / MUSIC BOX','Street-Corner Music Box','Play Pierpont’s 1857 Jingle Bells across four soft phrases.'),ctx);
   if(stage==='marketing') cleanup = mountMarketing(gameFrame("ROOM 04 / MAGI'S DILEMMA","The Magi's Dilemma on Broadway",'Balance devotion, dignity, warmth, and wisdom.'),ctx);
   if(stage==='ending') renderEnding();
+  const tutorPassBtn = app.querySelector('#tutor-pass-btn');
+  if(tutorPassBtn) tutorPassBtn.onclick = () => tutorPassCurrentStage(stage);
   updateCompletionControls(); syncLostSleigh(state);
   app.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>navTo(b.dataset.nav));
   const customBtn = app.querySelector('#nav-customizer'); if(customBtn) customBtn.onclick = openShareModal;
@@ -367,7 +403,7 @@ function navigate(stage,scroll=true){
     if(getComputedStyle(f.closest('.side-box')).display==='none') showGuestbook();
     else { f.scrollIntoView({behavior:'smooth',block:'center'}); f.querySelector('textarea').focus(); }
   };
-  if(stage==='piano' && musicOn){ musicOn=false; musicPlayer.pause(); updateMusic(); }
+  if(stage==='piano' && musicOn){ musicPausedForPiano=true; musicOn=false; musicPlayer.pause(); updateMusic(); }
   const initialRender = firstRender; firstRender = false;
   requestAnimationFrame(()=>{
     if(state.stage!==stage) return;

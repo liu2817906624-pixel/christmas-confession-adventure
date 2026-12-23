@@ -1,5 +1,5 @@
-import {shopOutcome} from './shop-outcomes.mjs?v=63';
-import {shopActor,shopPortrait} from './shop-cast.mjs?v=63';
+import {shopOutcome} from './shop-outcomes.mjs?v=64';
+import {shopActor,shopPortrait} from './shop-cast.mjs?v=64';
 
 export function createShopDisplay(){ return{colorful:false,park:false,mall:false,snow:false,tools:false,open:true,help:false,promo:false}; }
 export function shopDecision(display,turn,choice){
@@ -42,7 +42,7 @@ export function shopWindow(display){
   const gifts = colors.map((color,i)=>`<g transform="translate(${250+i*57} 139)"><rect width="38" height="32" fill="${color}" stroke="#fff0d0"/><path d="M19 0v32M0 11h38" stroke="#f2d799" stroke-width="4"/></g>`).join('');
   const weather = display.snow && display.turn!==2 ? Array.from({length:26},(_,i)=>`<circle class="shop-snow" cx="${i*71%720}" cy="${i*43%230}" r="${1+i%3}" fill="#fffef0" style="--delay:${-i*.1}s"/>`).join('') : '';
   return `<div class="retro-shop-window">
-  <div class="shop-browser-title"><i></i> Broadway · Christmas Eve, 1905 <span aria-hidden="true">_ □ ×</span></div>
+  <div class="shop-browser-title" data-no-color><i></i> Broadway · Christmas Eve, 1905 <span aria-hidden="true">_ □ ×</span></div>
   <svg class="shop-city" viewBox="0 0 720 250" role="img" aria-label="${outcome.caption||'Broadway Watch Shop'}">
    <defs><linearGradient id="shop-sky" x2="0" y2="1"><stop stop-color="#3c5064"/><stop offset="1" stop-color="#a8b5be"/></linearGradient></defs>
    <rect width="720" height="250" fill="url(#shop-sky)"/>${backdrop}
@@ -61,6 +61,6 @@ export function shopWindow(display){
    ${display.turn!==4&&!display.open?'<path d="M305 174h110" stroke="#ba6b76" stroke-width="6" stroke-dasharray="12 5"/>':''}
    ${weather}${outcome.art||openingCast}
   </svg>
-  <div class="shop-live-sign">${outcome.caption||'✧ QUIET GIFTS ON SNOWY BROADWAY ✧'}</div>
+  <div class="shop-live-sign" data-no-color>${outcome.caption||'✧ QUIET GIFTS ON SNOWY BROADWAY ✧'}</div>
  </div>`;
 }

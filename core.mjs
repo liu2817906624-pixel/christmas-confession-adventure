@@ -86,53 +86,53 @@ export function packingChecks(all){
   ];
 }
 export const PHRASES = [
-  {en:'Jingle bells, jingle bells',sub:'Coins counted gently by the mirror light.',notes:[71,71,71,71,71,71]},
-  {en:'Jingle all the way',sub:'Snowflakes drift down Broadway Avenue.',notes:[71,74,67,69,71]},
-  {en:'Oh what fun it is to ride',sub:'A platinum chain tucked warm inside.',notes:[72,72,72,72,71,71]},
-  {en:'In a one-horse open sleigh',sub:'Home to the hearth where Jim awaits.',notes:[71,69,69,71,69,74]}
+  {en:'Jingle bells, jingle bells',sub:'Pennies counted thrice beside the narrow pier-glass.',notes:[71,71,71,71,71,71]},
+  {en:'Jingle all the way',sub:'Horse-drawn sleighs chime past the Broadway shops.',notes:[71,74,67,69,71]},
+  {en:'Oh what fun it is to ride',sub:'A chaste platinum fob chain tucked warm inside.',notes:[72,72,72,72,71,71]},
+  {en:'In a one-horse open sleigh',sub:'Eighty-seven cents left—home before Jim’s step on the stair.',notes:[71,69,69,71,69,74]}
 ];
 // Public-domain melody Jingle Bells (Pierpont, 1857)
 export const MARKETING = [
-  {user:'Madame Sofronie',icon:'✂',text:'"Buy the brown curls for twenty dollars? Shall I rush the cut?"',choices:[
-    ['Cut fast for extra coin',[-12,16,-18,14],'Quick profit pleased pride, yet left the moment cold.'],
-    ['Take a quiet breath and honor the sacrifice',[4,-2,4,-2],'Both dignity and devotion stayed gentle.'],
-    ['Turn back empty-handed',[-10,-6,4,-8],'The hair stayed safe, yet the watch went bare.']
+  {user:'Madame Sofronie',icon:'✂',text:'"Twenty dollars for your cascade of brown hair," says Mme. Sofronie. "Shall we cut it now?"',choices:[
+    ['Snatch the twenty dollars without looking back',[-12,16,-18,14],'Quick profit pleased pride, yet left the moment cold.'],
+    ['Take a steady breath and give the curls for Jim',[4,-2,4,-2],'Both dignity and devotion stayed gentle.'],
+    ['Hurry back downstairs empty-handed',[-10,-6,4,-8],'The hair stayed safe, yet the watch went bare.']
   ]},
-  {user:'Broadway Watchmaker',icon:'◷',text:'"This $21 platinum fob suits a kingly watch. How shall I wrap it?"',choices:[
-    ['Plain parchment with honest care',[12,-3,-2,11],'Warmth and devotion shone without boasting.'],
-    ['Gilded box with steep ribbon fee',[10,2,11,-6],'Pretty wrapping, though heavy on pennies.'],
-    ['No wrapping—slip it loose',[-11,4,2,-9],'Safe coin, yet a tender moment felt rushed.']
+  {user:'Broadway Watchmaker',icon:'◷',text:'"This $21 chaste platinum fob outshines King Solomon’s gold. How shall I wrap it?"',choices:[
+    ['Plain parchment tied with honest care',[12,-3,-2,11],'Warmth and devotion shone without boasting.'],
+    ['Gilded velvet case with steep ribbon fee',[10,2,11,-6],'Pretty wrapping, though heavy on pennies.'],
+    ['No wrapping—slip it loose in your coat',[-11,4,2,-9],'Safe coin, yet a tender moment felt rushed.']
   ]},
-  {user:'The Pier-Glass Mirror',icon:'▯',text:'"My curls are short now. Will Jim still think me dear?"',choices:[
-    ['Hide in the dark parlor',[16,-4,4,-18],'Fear grew loud while warm trust waited.'],
-    ['Meet him honestly by lamplight',[4,-2,2,1],'Honesty kept the hearth steady and kind.'],
-    ['Lock the mirror behind a curtain',[-14,4,-4,8],'Calm at first, yet quiet sorrow lingered.']
+  {user:'The Pier-Glass Mirror',icon:'▯',text:'"Curling irons warm over the gas jet: with tiny boyish curls, will Jim still think me pretty?"',choices:[
+    ['Hide in the shadowed parlor',[16,-4,4,-18],'Fear grew loud while warm trust waited.'],
+    ['Whisper a prayer and meet him by lamplight',[4,-2,2,1],'Honesty kept the hearth steady and kind.'],
+    ['Drape a curtain across the narrow pier-glass',[-14,4,-4,8],'Calm at first, yet quiet sorrow lingered.']
   ]},
-  {user:'Evening Hearth',icon:'♨',text:'"Chops are sizzling. Do we light one candle or every stub?"',choices:[
-    ['Burn every stub at once',[-4,15,-9,2],'Bright for a minute, dim before midnight.'],
-    ['Save one warm lamp for supper',[-2,4,2,-1],'Enough golden light for two quiet hearts.'],
-    ['Sit in the cold dusk',[8,-14,7,-5],'Thrifty, yes, though chilly and bare.']
+  {user:'Gas Stove & Chops',icon:'♨',text:'"Seven o’clock: coffee steams and the frying-pan awaits the chops. How do we light the flat?"',choices:[
+    ['Flare every gas jet high at once',[-4,15,-9,2],'Bright for a minute, dim before midnight.'],
+    ['Keep one warm steady flame for supper',[-2,4,2,-1],'Enough golden light for two quiet hearts.'],
+    ['Wait in the chilly December dusk',[8,-14,7,-5],'Thrifty, yes, though chilly and bare.']
   ]},
-  {user:'Broadway Window',icon:'♡',text:'"Only grand fortunes belong beneath these lights!"',choices:[
-    ['Believe love must cost a fortune',[-15,-12,20,-11],'Glitter dazzled, yet humble love felt shut out.'],
-    ['Honor quiet gifts of every size',[2,2,-2,2],'Kindness needed no velvet price tag.'],
-    ['Close every shop curtain early',[0,-5,-15,6],'Quiet streets lost their festive spark.']
+  {user:'Broadway Show-Window',icon:'♡',text:'"Pure tortoise-shell combs with jeweled rims gleam behind the glass—far beyond $1.87."',choices:[
+    ['Believe love counts only at Broadway prices',[-15,-12,20,-11],'Glitter dazzled, yet humble love felt shut out.'],
+    ['Admire their craft without bitter envy',[2,2,-2,2],'Kindness needed no velvet price tag.'],
+    ['Turn away from every lighted window',[0,-5,-15,6],'Quiet streets lost their festive spark.']
   ]},
-  {user:'Neighbour Mrs. Higgins',icon:'✉',text:'"I dropped my shawl on the icy stair. Lend a hand?"',choices:[
-    ['Guide her gently to her door',[1,-2,2,4],'Shared warmth brightened the whole landing.'],
-    ['Nod politely and hurry past',[0,-3,-9,5],'Time saved, neighbourly cheer missed.'],
-    ['Shut the latch against the draft',[-4,3,-4,-16],'Warmth locked inside grew lonely fast.']
+  {user:'Vestibule Name-Card',icon:'✉',text:'"Wages dropped from $30 to $20 beside Mr. James Dillingham Young’s brass card. How do you climb home?"',choices:[
+    ['Brush snow off the full Dillingham card with pride',[1,-2,2,4],'Quiet loyalty warmed the whole stairway.'],
+    ['Hurry past the silent letter-box unseen',[0,-3,-9,5],'Steps saved, yet homeward cheer felt thin.'],
+    ['Bolt the latch coldly against the hall',[-4,3,-4,-16],'Shutting out the house made the flat feel lonely.']
   ]},
-  {user:'Street-Corner Caroler',icon:'♫',text:'"Shall we sing softer beside the resting flats?"',choices:[
-    ['Ring bells loud for coins',[10,6,-18,-14],'Loud notes woke tired sleepers upstairs.'],
-    ['Sing one gentle verse in tune',[-1,1,-1,2],'Sweet music drifted gently through the snow.'],
-    ['Pack up the songbook early',[-6,-6,-5,-6],'Broadway fell silent before Eve arrived.']
+  {user:'Airshaft Carolers',icon:'♫',text:'"Carolers sing beneath the airshaft—where even Queen Sheba’s jewels could not outshine your love."',choices:[
+    ['Boast loudly across the airshaft',[10,6,-18,-14],'Loud pride woke tired neighbours upstairs.'],
+    ['Hum one gentle 1857 verse in tune',[-1,1,-1,2],'Soft carols drifted warmly through the snow.'],
+    ['Latch the frosted window early',[-6,-6,-5,-6],'Broadway fell quiet before Christmas Eve arrived.']
   ]},
-  {user:'Dillingham Threshold',icon:'☆',text:'"Jim turns the latchkey. How will you greet him?"',choices:[
+  {user:'Dillingham Threshold',icon:'☆',text:'"Jim turns the latchkey—twenty-two and gloveless in his thin overcoat, holding a paper parcel."',choices:[
     ['Hold out the watch chain first',[11,-5,-5,-6],'Eager joy, a heartbeat before understanding.'],
     ['Hide the short curls nervously',[-6,11,4,-5],'Awkward quiet clouded the doorway.'],
     ['Speak softly about the sacrifice',[-5,-4,-4,12],'Tender words met the cold night air.'],
-    ['Smile, listen, and open both gifts together',[2,2,2,2],'Every feeling stayed in gentle balance.']
+    ['Smile, unknot the paper, and open both gifts together',[2,2,2,2],'Every feeling stayed in gentle balance.']
   ]}
 ];
 export const GROUPS = ['Devotion','Dignity','Warmth','Wisdom'];

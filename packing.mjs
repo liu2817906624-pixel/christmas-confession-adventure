@@ -1,4 +1,4 @@
-import {PIECES,SOLUTION,canPlace} from './core.mjs?v=63';
+import {PIECES,SOLUTION,canPlace} from './core.mjs?v=64';
 
 export const FIXED_ITEMS = ['seal1','seal2'];
 export function createPackingInventory(){

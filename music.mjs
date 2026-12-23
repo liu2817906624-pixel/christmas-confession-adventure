@@ -1,4 +1,4 @@
-import {SOUNDTRACK} from './soundtrack.mjs?v=63';
+import {SOUNDTRACK} from './soundtrack.mjs?v=64';
 
 const GUIDE_TRACKS = {
   greeting: {
@@ -32,17 +32,17 @@ const GUIDE_TRACKS = {
 };
 
 export const MUSIC_TRACKS = Object.fromEntries(
-  Object.entries(SOUNDTRACK).map(([key, [title, file, guide, start = 0]]) => {
+  Object.entries(SOUNDTRACK).map(([key, [title, file, guide, start = 0, customCaption = '']]) => {
     const safeGuide = guide && Object.hasOwn(GUIDE_TRACKS, guide) ? guide : 'greeting';
     return [
       key,
       {
         ...GUIDE_TRACKS[safeGuide],
-        title: file ? title : GUIDE_TRACKS[safeGuide].title,
+        title: title || GUIDE_TRACKS[safeGuide].title,
         file: file ? String(file) : null,
         start,
         guide: safeGuide,
-        caption: file ? 'BGM · LOOP' : GUIDE_TRACKS[safeGuide].caption
+        caption: customCaption || (file ? 'PUBLIC DOMAIN CAROL · LOOP' : GUIDE_TRACKS[safeGuide].caption)
       }
     ];
   })
@@ -188,12 +188,20 @@ export function createMusicPlayer(onChange = () => {}) {
       return Math.max(1, Math.round((song.notes.length * song.step) / 1000));
     },
     get displayTrack() {
-      return GUIDE_TRACKS[MUSIC_TRACKS[track].guide] || MUSIC_TRACKS[track];
+      return MUSIC_TRACKS[track] || GUIDE_TRACKS.greeting;
     },
     set(next, autoplay = true, options = {}) {
+      const nextKey = Object.hasOwn(MUSIC_TRACKS, next) ? next : 'greeting';
+      const nextSong = MUSIC_TRACKS[nextKey];
+      if (media && autoplay && playing && nextSong.file && MUSIC_TRACKS[track]?.file === nextSong.file) {
+        track = nextKey;
+        onChange();
+        if (media.paused) this.resume();
+        return;
+      }
       stop();
       autoplayBlocked = false;
-      track = Object.hasOwn(MUSIC_TRACKS, next) ? next : 'greeting';
+      track = nextKey;
       index = 0;
       guideElapsed = remembered(track) || 0;
       playing = autoplay;
@@ -203,14 +211,15 @@ export function createMusicPlayer(onChange = () => {}) {
       }
       const song = MUSIC_TRACKS[track];
       if (!song.file || typeof Audio !== 'function') {
-        startGuide(song, options);
+        playing = false;
+        onChange();
         return;
       }
       const audio = new Audio(song.file);
       media = audio;
       audio.preload = 'auto';
       audio.autoplay = true;
-      audio.volume = 0.4;
+      audio.volume = 0.45;
       audio.loop = !song.start;
       const selectedTrack = track;
       let ready = false;
@@ -221,7 +230,9 @@ export function createMusicPlayer(onChange = () => {}) {
           audio.pause();
           media = null;
           saveCurrent = () => {};
-          startGuide(song, options);
+          playing = false;
+          autoplayBlocked = true;
+          onChange();
         }
       };
       audio.addEventListener('error', fallback, { once: true });

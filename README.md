@@ -4,12 +4,13 @@ A zero-backend, single-path interactive webpage remediating O. Henry's *"The Gif
 
 ## Highlights
 
-- **Double-layer framework**: A nostalgic Y2K personal-homepage shell (`YOU ARE VISITOR NO. 00001`, `✧ HANDMADE WITH LOVE ✧`, `800 × 600 · FOREVER IN MY HEART`, device-local wish board, and Web Audio synthesis) framing a five-act **1905 New York Christmas Eve** pixel theatre.
+- **Double-layer framework**: A nostalgic Y2K personal-homepage shell (`YOU ARE VISITOR NO. 00001`, `✧ HANDMADE WITH LOVE ✧`, `800 × 600 · FOREVER IN MY HEART`, device-local wish board, and public-domain carol player) framing a five-act **1905 New York Christmas Eve** pixel theatre.
 - **Default cast & client-side link builder**: Opens with **Della** and **Jim**, while allowing anyone to craft a custom gift link via **♡ Craft Your Own Magi Gift Link**:
   - **Compact Base64URL (default)**: `?c=<Base64URL-UTF8-JSON>`
   - **Plain query parameters**: `?to=Name&from=Sender&msg=Letter&contact=https://...`
 - **Five-act single-path structure**: `home` (*The $1.87 Christmas Eve*) → `memories` (*Treasures of Dillingham Flat*) → `maze` (*Snowfall Over Broadway* with *Gift Case*, *Broadway Rush*, *Music Box*, and *Magi's Dilemma*) → `ending` (*The Wisest Gifts*).
-- **Public-domain audio & original SVGs**: Synthesizes James Pierpont's public-domain *Jingle Bells* (1857) in real time via the Web Audio API; custom vector SVGs depict Della, Jim, the Broadway Watchmaker, 1905 keepsakes, and the 5×5 BINGO card. Glitter stickers are credited to [Glitter Graphics](https://www.glitter-graphics.com/seasonal/christmas).
+- **Public-domain carol recordings & original SVGs**: Streams six normalized, public-domain U.S. military-band recordings of nineteenth-century Christmas carols (*O Christmas Tree* 1824, *Good King Wenceslaus* 1853, *Here We Come A-Wassailing*, *O Holy Night* 1847, *Joy to the World* 1839, and *Silent Night* 1818) sourced from Wikimedia Commons, plus a soft Web Audio music-box rendition of Pierpont's public-domain *Jingle Bells* (1857) in Room 03. Original 1905 Edwardian vector SVGs depict Della, Jim, Madame Sofronie, the Broadway Watchmaker, the Street-Corner Caroler, 15 keepsakes, a horse-drawn carriage, and the 5×5 keepsake card. Glitter stickers are credited to [Glitter Graphics](https://www.glitter-graphics.com/seasonal/christmas).
+- **Tutor-only marker shortcuts**: Every level header includes a stamped `TUTOR ONLY · Pass Stage →` button (and `Pass All → Finale` on the Broadway map, plus `Enter Room →` beside the D-pad) so markers can inspect every act and ending instantly.
 
 ## Query Parameters
 

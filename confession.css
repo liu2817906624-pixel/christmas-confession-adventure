@@ -171,8 +171,96 @@
   font-weight: 600;
 }
 
+.chapter-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.chapter-heading {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.tutor-pass-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 7px 12px;
+  background: linear-gradient(180deg, #fff6dc, #f3e0b5);
+  border: 1.5px dashed #9a2639;
+  border-radius: 4px;
+  color: #7a1828;
+  box-shadow: 2px 2px 0 #cdb28a;
+  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tutor-pass-btn:hover {
+  background: linear-gradient(180deg, #fffbef, #ebd29d);
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 #c1a074;
+}
+
+.tutor-pass-btn:active {
+  transform: translateY(0);
+  box-shadow: 1px 1px 0 #cdb28a;
+}
+
+.tutor-pass-tag {
+  font: bold 8.5px/1 Verdana, sans-serif;
+  letter-spacing: 1.4px;
+  color: #fffbea;
+  background: #9a2639;
+  padding: 2px 5px;
+  border-radius: 2px;
+}
+
+.tutor-pass-label {
+  font: bold 12px/1.25 Georgia, serif;
+  color: #7a1828;
+  white-space: nowrap;
+}
+
+.maze-next-btn {
+  align-self: center;
+  padding: 6px 11px;
+  font: bold 11px/1.2 Georgia, serif;
+  color: #fffbea;
+  background: linear-gradient(180deg, #b83345, #8e1e2e);
+  border: 1px solid #6e1522;
+  border-radius: 3px;
+  box-shadow: 1px 2px 0 #ccb99d;
+  white-space: nowrap;
+}
+
+.maze-next-btn:hover {
+  background: linear-gradient(180deg, #c73c4f, #9c2234);
+}
+
+.night-mode .tutor-pass-btn {
+  background: linear-gradient(180deg, #4b313e, #372330);
+  border-color: #e4b87e;
+  box-shadow: 2px 2px 0 #131a26;
+}
+
+.night-mode .tutor-pass-tag {
+  background: #d8a65a;
+  color: #24161a;
+}
+
+.night-mode .tutor-pass-label {
+  color: #f8e4bc;
+}
+
 @media (max-width: 560px) {
   .confession-row {
     grid-template-columns: 1fr;
+  }
+  .tutor-pass-btn {
+    align-items: flex-start;
   }
 }

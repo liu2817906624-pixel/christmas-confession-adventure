@@ -1,5 +1,5 @@
-import {playEffect} from './festival-audio.mjs?v=63';
-import {getRecipient} from './confession-config.mjs?v=63';
+import {playEffect} from './festival-audio.mjs?v=64';
+import {getRecipient} from './confession-config.mjs?v=64';
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SLEIGH = 'assets/runaway-sleigh.svg';
 const pause = (ms,signal) => new Promise(resolve=>{
@@ -74,7 +74,7 @@ export async function playNameTheft({onPickup,signal,recipientName=''}){
   const width = window.innerWidth, height = window.innerHeight, shipWidth = Math.max(230,Math.min(360,width*.76));
   const name = document.querySelector('.hero [data-recipient-name]'), box = name?.getBoundingClientRect();
   const pickupX = box ? box.left+box.width/2 : width/2, pickupY = box ? box.top+box.height/2 : height*.3;
-  const {overlay,actor} = scene('A winter post sleigh sweeps through the flat!',shipWidth,display);
+  const {overlay,actor} = scene('A Broadway parcel sleigh sweeps past the flat window!',shipWidth,display);
   const unlock = lockPage(), reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, duration = reduced?950:4200;
   let route = theftRoute({width,height,pickupX,pickupY,shipWidth});
   if(reduced) route = [route[0],route[4],route.at(-1)];
@@ -89,7 +89,7 @@ export async function playNameTheft({onPickup,signal,recipientName=''}){
   const pickUp = ()=>{
     if(signal?.aborted||pickedUp) return;
     pickedUp = true; playEffect('paper'); actor.classList.add('carrying-name'); onPickup();
-    overlay.querySelector('.story-caption').textContent = `Wait—the post sleigh carried off ${display}'s letter!`;
+    overlay.querySelector('.story-caption').textContent = `Winter dusk—${display}'s card slips out toward snowy Broadway!`;
   };
   const pickup = setTimeout(pickUp,duration*.55);
   try{const finished=await run(actor,route,duration,signal);if(finished)pickUp();return finished}finally{clearTimeout(pickup);unlock();overlay.remove()}
@@ -100,12 +100,12 @@ export function syncLostSleigh(state){
   const name = getRecipient(state) || 'Della';
   if(old){
     const sp = old.querySelector('span'); if(sp) sp.textContent = '✉ ' + name;
-    old.setAttribute('aria-label',`The winter post sleigh carried ${name}'s letter to the corner`);
+    old.setAttribute('aria-label',`A winter gust carried ${name}'s card toward Broadway`);
     return;
   }
   const corner = document.createElement('div');
   corner.id = 'lost-name-sleigh'; corner.className = 'lost-name-sleigh';
-  corner.setAttribute('aria-label',`The winter post sleigh carried ${name}'s letter to the corner`);
+  corner.setAttribute('aria-label',`A winter gust carried ${name}'s card toward Broadway`);
   corner.innerHTML = `<img src="${SLEIGH}" alt=""><span>✉ ${esc(name)}</span><b>?</b>`;
   document.body.appendChild(corner);
 }
@@ -115,7 +115,7 @@ export function addSleighWreck(canvas,carrying=true,recipientName=''){
   const name = esc(recipientName || getRecipient() || 'Della');
   const wreck = document.createElement('div');
   wreck.className = 'map-sleigh-wreck';
-  wreck.innerHTML = `<img src="${SLEIGH}" alt="Winter post sleigh landed on Broadway">${carrying?`<span>${name} ✉</span>`:''}`;
+  wreck.innerHTML = `<img src="${SLEIGH}" alt="Broadway parcel sleigh beside the vestibule">${carrying?`<span>${name} ✉</span>`:''}`;
   wrap.appendChild(wreck);
 }
 export async function playMazeCrash(canvas,{onImpact,signal,recipientName=''}){
@@ -129,7 +129,7 @@ export async function playMazeCrash(canvas,{onImpact,signal,recipientName=''}){
   const width = innerWidth, height = innerHeight, shipWidth = Math.max(220,Math.min(300,width*.67));
   playEffect('fly');
   const name = recipientName || getRecipient() || 'Della';
-  const {overlay,actor} = scene('The post sleigh dips down over Broadway...',shipWidth,name);
+  const {overlay,actor} = scene('The Broadway sleigh glides toward Dillingham Flat...',shipWidth,name);
   const unlock = lockPage(); actor.classList.add('carrying-name');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let route = crashRoute({width,height,targetX,targetY,shipWidth});
@@ -137,7 +137,7 @@ export async function playMazeCrash(canvas,{onImpact,signal,recipientName=''}){
   try{
     if(!await run(actor,route,reduced?650:2200,signal)) return false;
     playEffect('shatter'); actor.classList.add('sleigh-crashed');
-    overlay.querySelector('.story-caption').textContent = 'It landed softly at the Dillingham Hearth!';
+    overlay.querySelector('.story-caption').textContent = 'It halted beside the Dillingham vestibule!';
     const impact = document.createElement('div');
     impact.className = 'sleigh-impact'; impact.style.cssText = `left:${targetX}px;top:${targetY}px`;
     impact.innerHTML = '<b>✦</b>' + Array.from({length:13},(_,i)=>`<i style="--a:${i*28}deg;--r:${35+i%4*11}px">${i%2?'✦':'✧'}</i>`).join('');

@@ -1,27 +1,43 @@
-import {floatNote} from './festival.mjs?v=63';
-import {createShopDisplay,shopDecision,shopWindow,audienceFace,commentFace} from './shop-art.mjs?v=63';
-import {CONTENT,PHRASES,MARKETING,GROUPS,evaluateEnding,applyDecision} from './core.mjs?v=63';
-import {moodChanges} from './story-state.mjs?v=63';
-import {playMoodEffects} from './story-effects.mjs?v=63';
-import {getSender} from './confession-config.mjs?v=63';
+import {floatNote} from './festival.mjs?v=64';
+import {createShopDisplay,shopDecision,shopWindow,audienceFace,commentFace} from './shop-art.mjs?v=64';
+import {CONTENT,PHRASES,MARKETING,GROUPS,evaluateEnding,applyDecision} from './core.mjs?v=64';
+import {moodChanges} from './story-state.mjs?v=64';
+import {playMoodEffects} from './story-effects.mjs?v=64';
+import {getSender} from './confession-config.mjs?v=64';
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-export {mountPacking} from './packing-ui.mjs?v=63';
-export {mountSea} from './sea.mjs?v=63';
-export {mountMaze} from './maze.mjs?v=63';
+export {mountPacking} from './packing-ui.mjs?v=64';
+export {mountSea} from './sea.mjs?v=64';
+export {mountMaze} from './maze.mjs?v=64';
 
 let audioContext;
-export function playTone(note,duration=.34,delay=0){
+export function playTone(note,duration=.42,delay=0){
   try{
     audioContext ??= new (window.AudioContext||window.webkitAudioContext)();
     if(audioContext.state==='suspended') audioContext.resume();
-    const o = audioContext.createOscillator(), g = audioContext.createGain();
-    o.type = 'triangle'; o.frequency.value = 440*2**((note-69)/12);
-    g.gain.setValueAtTime(.0001,audioContext.currentTime+delay);
-    g.gain.exponentialRampToValueAtTime(.48,audioContext.currentTime+delay+.015);
-    g.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+delay+duration);
-    o.connect(g); g.connect(audioContext.destination);
-    o.start(audioContext.currentTime+delay); o.stop(audioContext.currentTime+delay+duration+.01);
+    const start = audioContext.currentTime + delay;
+    const freq = 440*2**((note-69)/12);
+    const filter = audioContext.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 2000;
+    filter.connect(audioContext.destination);
+
+    const o1 = audioContext.createOscillator(), g1 = audioContext.createGain();
+    o1.type = 'sine'; o1.frequency.value = freq;
+    g1.gain.setValueAtTime(.0001,start);
+    g1.gain.exponentialRampToValueAtTime(.14,start+.018);
+    g1.gain.exponentialRampToValueAtTime(.0001,start+duration);
+    o1.connect(g1); g1.connect(filter);
+    o1.start(start); o1.stop(start+duration+.02);
+
+    const o2 = audioContext.createOscillator(), g2 = audioContext.createGain();
+    o2.type = 'sine'; o2.frequency.value = freq*2;
+    const hDur = duration*.55;
+    g2.gain.setValueAtTime(.0001,start);
+    g2.gain.exponentialRampToValueAtTime(.035,start+.012);
+    g2.gain.exponentialRampToValueAtTime(.0001,start+hDur);
+    o2.connect(g2); g2.connect(filter);
+    o2.start(start); o2.stop(start+hDur+.02);
   }catch{}
 }
 

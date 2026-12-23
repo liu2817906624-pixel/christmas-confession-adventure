@@ -1,5 +1,5 @@
-import {drawColoredText} from './colored-words.mjs?v=63';
-import {drawArt} from './world-art.mjs?v=63';
+import {drawColoredText} from './colored-words.mjs?v=64';
+import {drawArt} from './world-art.mjs?v=64';
 export const SEA_CONFIG = {flow:225,boostFlow:550,obstacleSpeed:175,boostMultiplier:2.35,rockInterval:1.85,shieldDuration:3,vortexInterval:.825,bubbleInterval:.7,giftInterval:6.7};
 const clamp = (n,a,b) => Math.max(a,Math.min(b,n));
 export function createSeaState(){
@@ -19,7 +19,7 @@ export function resolveSeaCollision(s,o,random=Math.random){
     s.shield = SEA_CONFIG.shieldDuration; s.bubble = 0; s.spin = 0; s.flash = .3; s.shake = .12;
     spray(s,s.x,s.y,'pickup',70,random);
     for(let i=0;i<3;i++) s.rings.push({x:s.x,y:s.y,r:10+i*12,life:.8,max:.8,color:i%2?'#ffe399':'#fff6d9'});
-    events.push('$20 lantern glow! Warm dash for 3 seconds.');
+    events.push('$21.87 held tight! Warm gaslight dash for 3 seconds.');
     return events;
   }
   if(s.shield>0){
@@ -82,7 +82,7 @@ function medallion(c,x,y,size,angle=0){
 export function drawSea(c,s){
   c.save();
   if(s.shake>0) c.translate(Math.sin(s.time*95)*s.shake*10,Math.cos(s.time*81)*s.shake*7);
-  // 1905 twilight snowy Broadway avenue backdrop
+  // 1905 twilight snowy Broadway backdrop
   const bg = c.createLinearGradient(0,0,500,560);
   bg.addColorStop(0,'#2e3c4e'); bg.addColorStop(1,'#46586e');
   c.fillStyle = bg; c.fillRect(-10,-10,520,580);
@@ -170,13 +170,13 @@ export function drawSea(c,s){
     c.fillStyle='#fff1ce'; c.font='20px Georgia'; c.textAlign='center';
     drawColoredText(c,s.finished?'Reached the Watch Shop!':s.dead?'Snowed in—try once more.':'Rush before closing bell!',250,273,{theme:'snow',maxWidth:400});
     c.font='12px monospace';
-    drawColoredText(c,s.finished?'Step inside for the platinum chain.':'Dodge drifts · grab $20 parcels',250,307,{theme:'snow',maxWidth:400});
+    drawColoredText(c,s.finished?'Step inside for the platinum chain.':'Dodge snowbanks · catch warm gaslight',250,307,{theme:'snow',maxWidth:400});
   }
   c.restore();
 }
 
 export function mountSea(el,ctx){
-  el.innerHTML = `<div class="game-hud"><span>Warmth <strong id="hull">♥ ♥ ♥</strong></span><span>To Watch Shop <strong id="distance">900 m</strong></span><span id="sea-status">Ready</span></div><div class="sea-frame"><canvas class="sea-canvas" id="sea" width="500" height="560" tabindex="0" aria-label="Snowy Broadway rush, steer left or right"></canvas><div class="boost-label" id="boost-label" hidden>✦ $20 LANTERN DASH ✦</div></div><div class="sea-controls"><button class="secondary-button" id="sea-left">↙ Left</button><button class="primary-button" id="sea-start">Run Broadway</button><button class="secondary-button" id="sea-right">Right ↘</button></div><p class="subtle-note">Use ← / A or → / D to dodge snowbanks and gusts. Grab a $20 parcel for a 3s golden dash.</p>`;
+  el.innerHTML = `<div class="game-hud"><span>Warmth <strong id="hull">♥ ♥ ♥</strong></span><span>To Watch Shop <strong id="distance">900 m</strong></span><span id="sea-status">Ready</span></div><div class="sea-frame"><canvas class="sea-canvas" id="sea" width="500" height="560" tabindex="0" aria-label="Snowy Broadway rush, steer left or right"></canvas><div class="boost-label" id="boost-label" hidden>✦ $21.87 GASLIGHT DASH ✦</div></div><div class="sea-controls"><button class="secondary-button" id="sea-left">↙ Left</button><button class="primary-button" id="sea-start">Run Broadway</button><button class="secondary-button" id="sea-right">Right ↘</button></div><p class="subtle-note">Use ← / A or → / D to dodge snowbanks and carriage gusts. Catch a warm lantern parcel for a 3s dash.</p>`;
   const canvas = el.querySelector('#sea'), c = canvas.getContext('2d');
   let s = createSeaState(), raf, last = 0, alive = true;
   function hud(){
@@ -196,7 +196,7 @@ export function mountSea(el,ctx){
     hud(); drawSea(c,s);
     if(s.finished){
       el.querySelector('#sea-start').disabled=false; el.querySelector('#sea-start').textContent='Run again';
-      ctx.burst('✧'); ctx.complete('sea','You reached the Broadway Watch Shop in time for the $21 platinum fob chain!'); return;
+      ctx.burst('✧'); ctx.complete('sea','With $21.87 in your purse, you reached the Watch Shop for the $21 platinum chain—87 cents to spare!'); return;
     }
     if(s.dead){ el.querySelector('#sea-start').disabled=false; el.querySelector('#sea-start').textContent='Try again'; return; }
     raf = requestAnimationFrame(update);

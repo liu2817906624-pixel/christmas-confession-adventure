@@ -1,11 +1,11 @@
-import {drawColoredText} from './colored-words.mjs?v=63';
-import {knownRooms,followCamera,screenToTile} from './map-progress.mjs?v=63';
-import {drawRoomProp,drawWalker} from './world-art.mjs?v=63';
-import {CONTENT} from './core.mjs?v=63';
-import {isInitialMaze,roomPalette,hasPlayedMarketing,promptMarketingReplay} from './story-state.mjs?v=63';
-import {addSleighWreck} from './story-effects.mjs?v=63';
-import {ROOM_NAMES,roomFromTile} from './hidden-rules.mjs?v=63';
-import {getRecipient,getSender} from './confession-config.mjs?v=63';
+import {drawColoredText} from './colored-words.mjs?v=64';
+import {knownRooms,followCamera,screenToTile} from './map-progress.mjs?v=64';
+import {drawRoomProp,drawWalker} from './world-art.mjs?v=64';
+import {CONTENT} from './core.mjs?v=64';
+import {isInitialMaze,roomPalette,hasPlayedMarketing,promptMarketingReplay} from './story-state.mjs?v=64';
+import {addSleighWreck} from './story-effects.mjs?v=64';
+import {ROOM_NAMES,roomFromTile} from './hidden-rules.mjs?v=64';
+import {getRecipient,getSender} from './confession-config.mjs?v=64';
 
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const GLYPHS = {B:['1110','1001','1110','1001','1110'],I:['111','010','010','010','111'],N:['1001','1101','1011','1001','1001'],G:['0111','1000','1011','1001','0111'],O:['0110','1001','1001','1001','0110']};
@@ -16,7 +16,7 @@ export function mountMaze(el,ctx){
   let pos = {...(state.mazePos||{x:12,y:8})}, raf, lastFrame = -Infinity, alive = true;
   let camera = {zoom:1.8,x:250,y:180}, footprints = [], lastMove = 0, facing = 0, doorPulse = null;
   const senderLabel = getSender(state,'Jim'), recipientLabel = getRecipient(state) || 'Della';
-  el.innerHTML = `<div class="dialogue" data-paired="true"><span class="avatar">✣</span><p><strong>${esc(senderLabel)} &amp; ${esc(recipientLabel)}</strong><span id="map-narration">${state.done.marketing?'The gifts are ready—step into the Dillingham Hearth at the center!':'Follow the starred rooms across snowy Broadway to reach the hearth.'}</span></p></div><div class="map-bottom map-toolbar"><div class="map-help"><span class="room-indicator" id="room-current">Broadway Square</span><br>Arrow keys / WASD or tap map</div><div class="dpad"><button data-dir="up" aria-label="Up">↑</button><button data-dir="left" aria-label="Left">←</button><button data-dir="down" aria-label="Down">↓</button><button data-dir="right" aria-label="Right">→</button></div></div><div class="map-wrap"><canvas id="map" class="map-canvas" width="700" height="560" data-following="true" tabindex="0" aria-label="${esc(senderLabel)} and ${esc(recipientLabel)} on the snowy Broadway map"></canvas></div><div class="legend"><span><i></i>Unvisited</span><span><i class="done"></i>Done</span><span><i class="locked"></i>Locked</span></div>`;
+  el.innerHTML = `<div class="dialogue" data-paired="true"><span class="avatar">✣</span><p><strong>${esc(senderLabel)} &amp; ${esc(recipientLabel)}</strong><span id="map-narration">${state.done.marketing?'The gifts are ready—step into the Dillingham Hearth at the center!':'Follow the starred rooms across snowy Broadway to reach the hearth.'}</span></p></div><div class="map-bottom map-toolbar"><div class="map-help"><span class="room-indicator" id="room-current">Broadway Square</span><br>Arrow keys / WASD or tap map</div><button type="button" class="maze-next-btn" id="maze-enter-next">Enter Next Room →</button><div class="dpad"><button data-dir="up" aria-label="Up">↑</button><button data-dir="left" aria-label="Left">←</button><button data-dir="down" aria-label="Down">↓</button><button data-dir="right" aria-label="Right">→</button></div></div><div class="map-wrap"><canvas id="map" class="map-canvas" width="700" height="560" data-following="true" tabindex="0" aria-label="${esc(senderLabel)} and ${esc(recipientLabel)} on the snowy Broadway map"></canvas></div><div class="legend"><span><i></i>Unvisited</span><span><i class="done"></i>Done</span><span><i class="locked"></i>Locked</span></div>`;
   const canvas = el.querySelector('canvas'), c = canvas.getContext('2d'), wrap = canvas.closest('.map-wrap');
   c.imageSmoothingEnabled = false;
   let viewWidth = 700, viewHeight = 560;
@@ -121,6 +121,18 @@ export function mountMaze(el,ctx){
     raf = requestAnimationFrame(draw);
   }
   el.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{const d={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[b.dataset.dir];move(...d)});
+  const enterNextBtn = el.querySelector('#maze-enter-next');
+  const nextStageId = () => state.done.marketing?'ending':state.done.piano?'marketing':state.done.sea?'piano':state.done.packing?'sea':'packing';
+  const nextStageLabels = {packing:'Enter Room 01 →',sea:'Enter Room 02 →',piano:'Enter Room 03 →',marketing:'Enter Room 04 →',ending:'Enter Hearth →'};
+  if(enterNextBtn){
+    enterNextBtn.textContent = nextStageLabels[nextStageId()];
+    enterNextBtn.onclick = () => {
+      const target = nextStageId();
+      ctx.sound?.('door');
+      if(target==='ending'){ state.done.ending = true; ctx.save(); }
+      ctx.navigate(target);
+    };
+  }
   canvas.onclick = e => {
     const box = canvas.getBoundingClientRect(), t = screenToTile({x:e.clientX,y:e.clientY},box,camera,viewWidth,viewHeight);
     const dx = t.x-pos.x, dy = t.y-pos.y; if(!dx&&!dy) return;

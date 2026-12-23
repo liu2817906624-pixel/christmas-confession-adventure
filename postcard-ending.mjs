@@ -1,5 +1,5 @@
-import {CONTENT} from './core.mjs?v=63';
-import {getRecipient,getSender,getConfessionLetter,getContactUrl,getContactLabel} from './confession-config.mjs?v=63';
+import {CONTENT} from './core.mjs?v=64';
+import {getRecipient,getSender,getConfessionLetter,getContactUrl,getContactLabel} from './confession-config.mjs?v=64';
 
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 

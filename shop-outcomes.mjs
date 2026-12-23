@@ -1,4 +1,4 @@
-import {shopActor} from './shop-cast.mjs?v=63';
+import {shopActor} from './shop-cast.mjs?v=64';
 
 const place = (x,y,scale,art) => `<g transform="translate(${x} ${y}) scale(${scale})">${art}</g>`;
 const move = (effect,art) => `<g class="shop-motion ${effect}">${art}</g>`;
@@ -12,7 +12,7 @@ const present = (x,y,color='#cc647c',scale=1) => place(x,y,scale,`<rect x="-18" 
 const tree = (x,y,scale) => place(x,y,scale,`<path d="M-6-24h12V0H-6Z" fill="#74564c"/><path d="M0-111-29-65h12L-41-37h15L-53-14H53L26-37h15L17-65h12Z" fill="#306759" stroke="#21494a" stroke-width="3"/><path d="M-25-66q24 11 48 0m-56 27q35 13 67 0m-74 16q34 15 78 0" fill="none" stroke="#efd194" stroke-width="3"/><path d="M0-126l4 10 11 1-8 7 2 10-9-5-9 5 2-10-8-7 11-1Z" fill="#ffcf63"/>`);
 const watchIcon = (x,y,scale=1) => place(x,y,scale,`<circle cy="-24" r="18" fill="#ebc263" stroke="#7d581c" stroke-width="3"/><circle cy="-24" r="12" fill="#fff9e3"/><path d="M0-24v-7m0 7 6 3" stroke="#3c2f25" stroke-width="2"/>`);
 const envelope = (x,y,scale=1) => place(x,y,scale,`<rect x="-28" y="-35" width="56" height="35" rx="3" fill="#fff0cd" stroke="#92516f" stroke-width="3"/><path d="M-27-34 0-15 27-34M-26-1l18-17m34 17L8-18" fill="none" stroke="#92516f" stroke-width="2"/><circle cy="-15" r="4" fill="#b94c66"/>`);
-const carriage = (x,y,scale=1) => place(x,y,scale,`<path d="M-63-49h79v12h22L56-20V-5H-63Z" fill="#7d2234" stroke="#3c131d" stroke-width="3"/><rect x="-57" y="-44" width="66" height="27" rx="2" fill="#fbdeac"/><path d="M23-31h13l12 12H23Z" fill="#c4e0e7"/><circle cx="-39" cy="-5" r="10" fill="#423c50"/><circle cx="34" cy="-5" r="10" fill="#423c50"/><circle cx="-39" cy="-5" r="4" fill="#ffe4b1"/><circle cx="34" cy="-5" r="4" fill="#ffe4b1"/>`);
+const carriage = (x,y,scale=1) => place(x,y,scale,`<path d="M-46-48q26-10 52 0l4 36h-60Z" fill="#6e2233" stroke="#3c131d" stroke-width="2.5"/><path d="M-50-48h60" stroke="#c9a359" stroke-width="2.5"/><rect x="-34" y="-40" width="28" height="19" rx="3" fill="#fbe2ad" stroke="#3c131d" stroke-width="2"/><path d="M10-32h22v20H10Z" fill="#50222c" stroke="#2c1016" stroke-width="2"/><path d="M22-32v-14h10l6 10" fill="none" stroke="#3c131d" stroke-width="2.5"/><circle cx="-48" cy="-34" r="3" fill="#fff2c2"/><circle cx="-30" cy="-9" r="11" fill="#3a2824" stroke="#c9a359" stroke-width="2"/><circle cx="-30" cy="-9" r="3" fill="#e6c479"/><path d="M-30-20v22m-11-11h22" stroke="#5b3e36" stroke-width="1.5"/><circle cx="24" cy="-9" r="9" fill="#3a2824" stroke="#c9a359" stroke-width="2"/><circle cx="24" cy="-9" r="2.5" fill="#e6c479"/><path d="M24-18v18m-9-9h18" stroke="#5b3e36" stroke-width="1.5"/>`);
 const lamp = (x,y) => place(x,y,1,`<rect x="-5" y="-56" width="10" height="56" fill="#3a2f2b"/><circle cy="-60" r="14" fill="#ffe49e55"/><circle cy="-60" r="7" fill="#fff4c4" stroke="#996d1e" stroke-width="2"/>`);
 
 const snow = Array.from({length:46},(_,i)=>`<circle class="shop-snow" cx="${(i*47+21)%720}" cy="${(i*41+27)%223}" r="${2+i%4}" fill="#fffdf3" style="--delay:-${i*.17}s"/>`).join('');
@@ -48,8 +48,8 @@ const scenes = [
     ['Curtains drawn early', move('shop-tilt',board(420,126,200,'CLOSED EARLY'))+shopActor(260,231,1,'carry',1.12)]
   ],
   [
-    ['Warm shawl returned', board(427,113,220,'MRS. HIGGINS','STAIRWAY')+lamp(492,226)+shopActor(394,233,3,'point',1.08)+move('shop-bounce',shopActor(607,234,1,'cheer',1.05))],
-    ['Polite passing nod', shopActor(261,236,0,'carry',1.1)+shopActor(452,236,3,'point',1.08)+move('shop-waddle',carriage(160,230,.8))],
+    ['Dillingham card polished', board(427,113,220,'J. DILLINGHAM','$8 FLAT')+lamp(492,226)+shopActor(394,233,3,'point',1.08)+move('shop-bounce',shopActor(607,234,1,'cheer',1.05))],
+    ['Silent vestibule box', shopActor(261,236,0,'carry',1.1)+shopActor(452,236,3,'point',1.08)+move('shop-waddle',carriage(160,230,.8))],
     ['Drafty latched door', shopActor(240,235,3,'point',1.12)+move('shop-reluctant',shopActor(490,237,4,'carry',1.05))+label(360,154,'?',34,'#fff0c4')]
   ],
   [
