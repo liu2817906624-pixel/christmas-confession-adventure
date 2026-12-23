@@ -1,4 +1,4 @@
-import {shopActor} from './shop-cast.mjs?v=61';
+import {shopActor} from './shop-cast.mjs?v=62';
 
 const place = (x, y, scale, art) => `<g transform="translate(${x} ${y}) scale(${scale})">${art}</g>`;
 const move = (effect, art) => `<g class="shop-motion ${effect}">${art}</g>`;

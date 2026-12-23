@@ -1,5 +1,5 @@
-import {drawColoredText} from './colored-words.mjs?v=61';
-import {drawArt} from './world-art.mjs?v=61';
+import {drawColoredText} from './colored-words.mjs?v=62';
+import {drawArt} from './world-art.mjs?v=62';
 export const SEA_CONFIG={flow:225,boostFlow:550,obstacleSpeed:175,boostMultiplier:2.35,rockInterval:1.85,shieldDuration:3,vortexInterval:.825,bubbleInterval:.7,giftInterval:6.7};
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export function createSeaState(){return{x:250,y:166,dir:-1,vx:0,rebound:0,hull:3,distance:900,time:0,shield:0,bubble:0,spin:0,spinAngle:0,hitDelay:0,flowOffset:0,particles:[],rings:[],impacts:[],objects:[],flash:0,shake:0,running:false,finished:false,dead:false,timers:{rock:1.1,vortex:.9,bubble:1.3,gift:4.3},spawned:{rock:0,vortex:0,bubble:0,gift:0}}}

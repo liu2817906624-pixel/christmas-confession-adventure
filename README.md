@@ -1,17 +1,17 @@
-# 千禧像素圣诞表白小天地 · Christmas Confession Adventure
+# 千禧像素圣诞表白小天地 · Christmas Confession Adventure (MCCA104 A2 Edition)
 
-一个零后端、开箱即用的 **千禧像素网页美学（Y2K / Millennial Pixel Web Aesthetics）** 圣诞表白互动冒险网站。打开链接即可体验拆信封、圣诞老人偷名字、翻转相册、BINGO 迷宫、旅行行李拼图、海上追雪橇、八音盒弹奏、圣诞礼品店经营与多重结局——同时支持一键生成属于你们两个人的专属表白链接。
+一个零后端、开箱即用的 **千禧像素网页美学（Y2K / Millennial Pixel Web Aesthetics）** 圣诞祝福与表白互动冒险网站。专为 **MCCA104 *Engaging Media* Assessment 2 (Remediation Project)** 精简打造：移除所有隐藏彩蛋、多结局与版权依赖，保留一条清晰流畅的单线体验流程（首页 → 输入名字 → 翻牌找回 BINGO 线索 → 迷宫四关小游戏 → BINGO 明信片与专属圣诞来信）。
 
 ## 核心特色
 
-- **千禧复古手账与像素氛围**：羊皮纸、酒红丝绒边框、复古弹窗、闪粉 GIF 贴纸与多主题昼夜切换（经典圣诞 / 雪夜小镇 / 血月）。
-- **自定义收件人与署名**：进入收件人确认弹窗时可输入自己的名字；后续标题、信封、雪橇偷名字剧情、迷宫角色与真结局来信都会实时同步。
-- **零后端专属表白链接生成器**：点击导航栏、侧边栏或页脚的「♡ 制作我的表白链接」，支持两种链接格式：
+- **单线流畅体验，零隐藏门槛**：无需攻略即可一次性走完全部流程并读到完整圣诞来信（`home → memories → maze [packing → sea → piano → marketing → santa] → ending`）。
+- **千禧复古手账美学**：羊皮纸、酒红丝绒边框、复古弹窗、闪粉 GIF 贴纸、留言板与访客计数器。
+- **自定义收件人与署名**：进入收件人确认弹窗时输入名字，标题、信封、雪橇偷名字剧情、迷宫角色与终点来信均实时同步。
+- **零后端专属表白链接生成器**：点击导航栏、侧边栏或页脚的「♡ 制作我的表白链接」，支持：
   - **短链编码（默认）**：`?c=<Base64URL-UTF8-JSON>`
-  - **明文参数**：`?to=TA的名字&from=你的署名&msg=表白正文&contact=https://...&bday=12月25日`
-- **内置 Web Audio 合成八音盒**：完全不依赖外部版权音频文件，无 404 请求，点击播放即可循环聆听公版旋律与原创氛围配乐。
-- **通用像素风 BINGO 卡片**：使用矢量 SVG 重绘通用破冰 BINGO 卡片，不含任何真实个人隐私信息。
-- **本地存档与隐私安全**：游玩进度和定制信息仅存储在浏览器 `localStorage`（`christmas-confession-v1` 与 `christmas-confession-profile-v1`），联系方式仅允许 `http://` / `https://` 协议，默认隐藏外部链接按钮。
+  - **明文参数**：`?to=TA的名字&from=你的署名&msg=表白正文&contact=https://...`
+- **公版旋律与内置 Web Audio 八音盒**：乐器关采用公版 *Jingle Bells*（1857）简谱，背景音乐全程使用 Web Audio API 实时合成，无外部版权音频文件与 404 请求。
+- **通用像素风 BINGO 卡片**：矢量 SVG 卡片替换真实照片，无个人隐私泄露；外部联系方式仅允许 `http://` / `https://`，默认隐藏。
 
 ## 链接参数说明
 
@@ -20,13 +20,10 @@
 | `c` | Base64URL 编码的 JSON 载荷（优先级低于显式参数） | 无 |
 | `to` | 收件人名字（最多 24 字） | 弹窗手动输入 |
 | `from` | 寄信人署名（最多 24 字） | 送礼物的那个人 |
-| `msg` | 真结局自定义表白正文（最多 1800 字，支持双换行分段） | 通用浪漫圣诞信 |
-| `contact` | 真结局末尾选填联系链接（仅限 `http/https`） | 默认隐藏 |
-| `bday` | 隐藏生日房间暗号日期 | `12月25日` |
+| `msg` | 终点圣诞来信自定义正文（最多 1800 字，空一行分段） | 通用浪漫圣诞信 |
+| `contact` | 来信末尾选填联系链接（仅限 `http/https`） | 默认隐藏 |
 
 ## 本地运行
-
-需要任意静态 HTTP 服务器（因为使用原生 ES Modules）：
 
 ```bash
 python3 -m http.server 8765
@@ -36,6 +33,4 @@ python3 -m http.server 8765
 
 ## GitHub Pages 部署
 
-1. 将本仓库推送至 GitHub 公开仓库的 `main` 分支（仓库根目录已包含 `.nojekyll`）。
-2. 打开仓库 `Settings → Pages`，在 **Build and deployment** 中选择 `Deploy from a branch`，分支选 `main`、目录选 `/ (root)`，点击 `Save`。
-3. 稍等约 1 分钟即可访问在线地址，并直接复制生成的专属表白链接分享给 TA。
+推送到公开仓库 `main` 分支（根目录含 `.nojekyll`），在 `Settings → Pages → Build and deployment` 选择 `Deploy from a branch` → `main` / `(root)` 保存即可。

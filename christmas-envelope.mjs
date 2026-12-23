@@ -10,16 +10,14 @@ export function christmasEnvelope({hasEndings,opened,recipientName=''}){
     <img class="mail-foliage" src="assets/wreath.gif" alt="" loading="lazy">
     <img class="mail-bauble" src="assets/red-silver.gif" alt="" loading="lazy">
    </div>
-   <button type="button" class="envelope ${stateClass}" id="open-envelope" aria-label="打开给 ${esc(labelName)} 的${hasEndings?'最后一封信':'圣诞来信'}">
+   <button type="button" class="envelope ${stateClass}" id="open-envelope" aria-label="打开给 ${esc(labelName)} 的圣诞来信">
     <span class="mail-shell" aria-hidden="true"></span>
     <span class="mail-flap" aria-hidden="true"></span>
     ${hasEndings?`<span class="envelope-letter">
      <i>Dear ${esc(engName)},</i>
-     <b>还有一些话，想对你说。</b>
+     <b>这封圣诞来信，已经送到啦。</b>
      <span class="letter-keepsake-stamps" aria-hidden="true">
       <img data-keepsake="normal" src="assets/art16/crystal.svg" alt="">
-      <img data-keepsake="horror" src="assets/art16/blood-moon.svg" alt="">
-      <img data-keepsake="snow" src="assets/art16/snowflake.svg" alt="">
      </span>
     </span>`:''}
     <span class="mail-pocket" aria-hidden="true"></span>

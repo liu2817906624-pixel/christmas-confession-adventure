@@ -1,5 +1,5 @@
-import {shopOutcome} from './shop-outcomes.mjs?v=61';
-import {shopActor,shopPortrait} from './shop-cast.mjs?v=61';
+import {shopOutcome} from './shop-outcomes.mjs?v=62';
+import {shopActor,shopPortrait} from './shop-cast.mjs?v=62';
 
 export function createShopDisplay(){return{colorful:false,park:false,mall:false,snow:false,tools:false,open:true,help:false,promo:false}}
 export function shopDecision(display,turn,choice){display.turn=turn;display.choice=choice;if(turn===0)display.colorful=choice===0;if(turn===1){display.park=choice===0;display.mall=choice===1}if(turn===2)display.snow=choice===0;if(turn===3)display.tools=choice===0;if(turn===4)display.open=choice!==0;if(turn===5)display.help=choice===0;if(turn===6)display.promo=choice===0;return display}

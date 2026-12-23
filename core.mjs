@@ -51,10 +51,10 @@ export function packingChecks(all){
  return[{label:'牙刷头 → 牙膏 → 杯口',ok:wash},{label:'手机与电脑各连好一条供电线',ok:both},{label:'帽子 → 大衣 → 裤子 → 两只靴子',ok:clothing},{label:`行李全部放好（${Object.keys(all).length}/15）`,ok:Object.keys(all).length===15}];
 }
 export const PHRASES=[
- {en:'I just want you for my own',zh:'我只想要你独属于我',notes:[67,69,66,67,64,66,64,63]},
- {en:'More than you could ever know',zh:'远超乎你的想象',notes:[71,69,67,66,64,66,64,63]},
- {en:'Make my wish come true',zh:'令我的愿望实现',notes:[62,64,67,74,72]},
- {en:'All I want for Christmas is you',zh:'我的圣诞只要你陪',notes:[71,69,67,64,63,69,71,69,67]}
+ {en:'Jingle bells, jingle bells',zh:'铃儿响，铃儿响，雪夜星光亮',notes:[71,71,71,71,71,71]},
+ {en:'Jingle all the way',zh:'一路清脆歌声扬，心意送身旁',notes:[71,74,67,69,71]},
+ {en:'Oh what fun it is to ride',zh:'乘着像素小雪橇，穿过旧街巷',notes:[72,72,72,72,71,71]},
+ {en:'In a one-horse open sleigh',zh:'愿把这封圣诞信，轻轻交给你',notes:[71,69,69,71,69,74]}
 ];
 // These are original, simplified guide tones; replace with supplied recordings for song playback.
 export const MARKETING=[

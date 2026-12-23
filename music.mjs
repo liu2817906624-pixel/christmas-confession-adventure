@@ -1,4 +1,4 @@
-import {SOUNDTRACK} from './soundtrack.mjs?v=61';
+import {SOUNDTRACK} from './soundtrack.mjs?v=62';
 
 const GUIDE_TRACKS = {
   greeting: {

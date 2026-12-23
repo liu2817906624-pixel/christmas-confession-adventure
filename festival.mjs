@@ -1,6 +1,6 @@
-import {playEffect,setAmbience,setEffectsEnabled,effectsEnabled,effectForControl} from './festival-audio.mjs?v=61';
-import {sticker,touchable,activateKeepsake,controlSpark,clearKeepsakes} from './keepsakes.mjs?v=61';
-import {getSender} from './confession-config.mjs?v=61';
+import {playEffect,setAmbience,setEffectsEnabled,effectsEnabled,effectForControl} from './festival-audio.mjs?v=62';
+import {sticker,touchable,activateKeepsake,controlSpark,clearKeepsakes} from './keepsakes.mjs?v=62';
+import {getSender} from './confession-config.mjs?v=62';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const root='assets/expanded/';
 const STAGES={memories:['bears-kissmas.gif','pink-christmas.gif','divider-gold-stars.gif'],maze:['deer-family.gif','white-christmas.gif','divider-ornaments.gif'],packing:['stocking-gift.gif','candy-cane.gif','divider-christmas-balls.gif'],sea:['blue-christmas.gif','snow-day.gif','divider-crystal-snowflakes.gif'],piano:['candle-peace.gif','holly-night.gif','divider-candles.gif'],marketing:['santa-wave.gif','blinkie-shopping.gif','divider-christmas-sparkles.gif'],ending:['greeting-glitter-gold.gif','tree-red-gold.gif','divider-christmas.gif']};

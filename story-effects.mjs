@@ -1,5 +1,5 @@
-import {playEffect} from './festival-audio.mjs?v=61';
-import {getRecipient} from './confession-config.mjs?v=61';
+import {playEffect} from './festival-audio.mjs?v=62';
+import {getRecipient} from './confession-config.mjs?v=62';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SLEIGH='assets/runaway-sleigh.svg';
 const pause=(ms,signal)=>new Promise(resolve=>{if(signal?.aborted){resolve(false);return}const t=setTimeout(()=>{signal?.removeEventListener('abort',abort);resolve(true)},ms);const abort=()=>{clearTimeout(t);resolve(false)};signal?.addEventListener('abort',abort,{once:true})});

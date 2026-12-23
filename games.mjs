@@ -1,17 +1,15 @@
-import {SHOP_ENDING_TRACKS} from './soundtrack.mjs?v=61';
-import {floatNote} from './festival.mjs?v=61';
-import {createShopDisplay,shopDecision,shopWindow,audienceFace,commentFace} from './shop-art.mjs?v=61';
-import {drawTale} from './horror.mjs?v=61';
-import {CONTENT,key,PHRASES,MARKETING,GROUPS,BAD_ENDINGS,evaluateEnding,applyDecision} from './core.mjs?v=61';
-import {moodChanges,hasAllFailures,recordFailure} from './story-state.mjs?v=61';
-import {playMoodEffects} from './story-effects.mjs?v=61';
-import {getSender} from './confession-config.mjs?v=61';
+import {floatNote} from './festival.mjs?v=62';
+import {createShopDisplay,shopDecision,shopWindow,audienceFace,commentFace} from './shop-art.mjs?v=62';
+import {CONTENT,PHRASES,MARKETING,GROUPS,evaluateEnding,applyDecision} from './core.mjs?v=62';
+import {moodChanges} from './story-state.mjs?v=62';
+import {playMoodEffects} from './story-effects.mjs?v=62';
+import {getSender} from './confession-config.mjs?v=62';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-export {mountPacking} from './packing-ui.mjs?v=61';
-export {mountSea} from './sea.mjs?v=61';
+export {mountPacking} from './packing-ui.mjs?v=62';
+export {mountSea} from './sea.mjs?v=62';
 
-export {mountMaze} from './maze.mjs?v=61';
+export {mountMaze} from './maze.mjs?v=62';
 
 let audioContext;
 export function playTone(note,duration=.34,delay=0){try{audioContext??=new(window.AudioContext||window.webkitAudioContext)();if(audioContext.state==='suspended')audioContext.resume();const o=audioContext.createOscillator(),g=audioContext.createGain();o.type='triangle';o.frequency.value=440*2**((note-69)/12);g.gain.setValueAtTime(.0001,audioContext.currentTime+delay);g.gain.exponentialRampToValueAtTime(.48,audioContext.currentTime+delay+.015);g.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+delay+duration);o.connect(g);g.connect(audioContext.destination);o.start(audioContext.currentTime+delay);o.stop(audioContext.currentTime+delay+duration+.01)}catch{}}
@@ -84,17 +82,17 @@ export function mountPiano(el,ctx){
 
 export function mountMarketing(el,ctx){
  ctx.state.marketingPlayed=true;ctx.save();
- let turn=0,values=[50,50,50,50],log=[],over=false,clearMoodEffects=()=>{},shop=createShopDisplay(),badRaf=null;
- function reset(){ctx.setMusic?.('marketing',true);cancelAnimationFrame(badRaf);shop=createShopDisplay();clearMoodEffects();turn=0;values=[50,50,50,50];log=[];over=false;draw()}
+ let turn=0,values=[50,50,50,50],log=[],over=false,clearMoodEffects=()=>{},shop=createShopDisplay();
+ function reset(){ctx.setMusic?.('marketing',true);shop=createShopDisplay();clearMoodEffects();turn=0;values=[50,50,50,50];log=[];over=false;draw()}
  function draw(){
-  if(over)return;const q=MARKETING[turn];el.innerHTML=`<div class="dialogue"><span class="avatar">♧</span><p><strong>圣诞老人</strong>我今年开了线上礼品店……但我把「发送礼物」按成了「全选名字」！帮我把小店经营好，我就能找到被错收的名字。</p></div><div class="game-hud"><span>评论 ${turn+1} / ${MARKETING.length}</span><span>四组好感度都保持在 16–84</span></div>${shopWindow(shop)}<div class="marketing-meters">${GROUPS.map((g,i)=>`<div class="meter-card" data-affinity="${i}">${audienceFace(i,values[i])}<span>${g}</span><br><strong>${values[i]}</strong><div class="meter-track"><div class="meter-marker" style="--value:${values[i]}"></div></div></div>`).join('')}</div><div class="comment-card"><div class="comment-user"><span class="comment-avatar">${commentFace(turn)}</span><span><b>${q.user}</b><br><small>Christmas Shop · 公开评论</small></span></div><p class="comment-text">${q.text}</p></div><div class="decision-list">${q.choices.map((a,i)=>`<button class="decision-button" data-choice="${i}"><strong>${String.fromCharCode(65+i)}</strong><span class="decision-label">${a[0]}</span><small>${GROUPS.map((g,j)=>`<b class="affinity-chip ${a[1][j]<0?'loss':'gain'}">${g} ${a[1][j]>=0?'+':''}${a[1][j]}</b>`).join('')}</small></button>`).join('')}</div><div class="marketing-log">${log.length?'上一次：'+log.at(-1):'没人想看见凑齐八个失败之后会发生什么......'}</div><div class="endings-shelf">${BAD_ENDINGS.map(e=>`<div class="ending-stamp ${ctx.state.endings.includes(e.id)?'found':''}">${ctx.state.endings.includes(e.id)?e.title:'? 未发现'}<br>${GROUPS[e.group]}${e.direction==='low'?' ↓':' ↑'}</div>`).join('')}</div>`;
+  if(over)return;const q=MARKETING[turn];el.innerHTML=`<div class="dialogue"><span class="avatar">♧</span><p><strong>圣诞老人</strong>我今年开了线上礼品店……但我把「发送礼物」按成了「全选名字」！帮我把小店经营好，我就能找到被错收的名字。</p></div><div class="game-hud"><span>评论 ${turn+1} / ${MARKETING.length}</span><span>四组好感度都保持在 16–84</span></div>${shopWindow(shop)}<div class="marketing-meters">${GROUPS.map((g,i)=>`<div class="meter-card" data-affinity="${i}">${audienceFace(i,values[i])}<span>${g}</span><br><strong>${values[i]}</strong><div class="meter-track"><div class="meter-marker" style="--value:${values[i]}"></div></div></div>`).join('')}</div><div class="comment-card"><div class="comment-user"><span class="comment-avatar">${commentFace(turn)}</span><span><b>${q.user}</b><br><small>Christmas Shop · 公开评论</small></span></div><p class="comment-text">${q.text}</p></div><div class="decision-list">${q.choices.map((a,i)=>`<button class="decision-button" data-choice="${i}"><strong>${String.fromCharCode(65+i)}</strong><span class="decision-label">${a[0]}</span><small>${GROUPS.map((g,j)=>`<b class="affinity-chip ${a[1][j]<0?'loss':'gain'}">${g} ${a[1][j]>=0?'+':''}${a[1][j]}</b>`).join('')}</small></button>`).join('')}</div><div class="marketing-log">${log.length?'上一次：'+log.at(-1):'提示：选择兼顾四类顾客感受的回应，让小店平稳度过圣诞夜 ♡'}</div>`;
   el.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>choose(+b.dataset.choice));
  }
  function choose(i){
   if(over)return;const previousShop={...shop};shopDecision(shop,turn,i);ctx.sound?.('mood');const a=MARKETING[turn].choices[i],previousValues=[...values];values=applyDecision(values,a[1]);clearMoodEffects();clearMoodEffects=playMoodEffects(el,moodChanges(previousValues,values),GROUPS);log.push(a[2]);const bad=evaluateEnding(values);
-  if(bad){over=true;const horrorUnlocked=recordFailure(ctx.state,bad.id);if(horrorUnlocked)ctx.state.horrorUnlocked=false;ctx.save();const endingTrack=SHOP_ENDING_TRACKS[bad.id];if(endingTrack)ctx.setMusic?.(endingTrack,true);el.innerHTML=`<div class="bad-ending tale-${bad.id}"><div class="chapter-kicker">CHRISTMAS SHOP · ENDING ${bad.id+1}/8</div><canvas class="bad-ending-art" id="bad-ending-art" width="480" height="220" aria-label="${bad.title}"></canvas><div class="window-icon">${bad.direction==='low'?'☂':'⚑'}</div><h2>${bad.title}</h2><p>${bad.copy}</p>${shopWindow(shop)}${horrorUnlocked?'<button class="primary-button" id="unlock-horror">查看最后的结局</button>':'<button class="primary-button" id="retry-marketing">重新开张</button><button class="secondary-button small-button" id="undo-choice">回到这条评论</button>'}</div>`;const art=el.querySelector('#bad-ending-art');art?.scrollIntoView?.({block:'nearest'});if(art?.getContext){const cc=art.getContext('2d');const animate=now=>{if(!over)return;cc.save();cc.scale(2,2);drawTale(cc,bad.id,now/1000);cc.restore();badRaf=requestAnimationFrame(animate)};badRaf=requestAnimationFrame(animate)}ctx.sound?.('bad');if(horrorUnlocked){el.querySelector('#unlock-horror').onclick=()=>{ctx.state.horrorUnlocked=true;ctx.finishHorror()};return}el.querySelector('#retry-marketing').onclick=reset;el.querySelector('#undo-choice').onclick=()=>{ctx.setMusic?.('marketing',true);const beforeUndo=[...values];cancelAnimationFrame(badRaf);shop=previousShop;values=previousValues;log.pop();over=false;draw();clearMoodEffects();clearMoodEffects=playMoodEffects(el,moodChanges(beforeUndo,values),GROUPS)};ctx.nativeAlert('圣诞礼品店提示：'+bad.title+'\n别担心，名字还在。换一种回应，再试一次。');return}
+  if(bad){over=true;el.innerHTML=`<div class="bad-ending"><div class="chapter-kicker">CHRISTMAS SHOP · 差一点点</div><div class="window-icon">${bad.direction==='low'?'☂':'⚑'}</div><h2>${bad.title}</h2><p>${bad.copy}</p>${shopWindow(shop)}<div class="window-actions"><button class="primary-button" id="retry-marketing">重新开张</button><button class="secondary-button small-button" id="undo-choice">回到这条评论</button></div></div>`;ctx.sound?.('bad');el.querySelector('#retry-marketing').onclick=reset;el.querySelector('#undo-choice').onclick=()=>{ctx.setMusic?.('marketing',true);const beforeUndo=[...values];shop=previousShop;values=previousValues;log.pop();over=false;draw();clearMoodEffects();clearMoodEffects=playMoodEffects(el,moodChanges(beforeUndo,values),GROUPS)};ctx.nativeAlert('圣诞礼品店提示：'+bad.title+'\n别担心，名字还在。换一种回应，再试一次。');return}
   turn++;if(turn===MARKETING.length){over=true;el.innerHTML=`<div class="marketing-success">${shopWindow(shop)}<img src="assets/santa-sleigh.gif" alt="圣诞老人与雪橇"><h2>每一个心愿，都听见了。</h2><p>名字已经找回。中央第三列第三行的圣诞老人房间，是我们的最后一站。</p><div class="window-actions"><button class="primary-button" id="continue-marketing">继续前往终点 →</button><button class="secondary-button" id="replay-marketing">重新开张</button><button class="text-button" id="reward-again">再看看 BINGO 与水晶</button></div></div>`;el.querySelector('#continue-marketing').onclick=()=>ctx.nextGame('marketing');el.querySelector('#replay-marketing').onclick=reset;el.querySelector('#reward-again').onclick=ctx.showCompensation;el.querySelector('.retro-shop-window')?.scrollIntoView?.({block:'nearest'});ctx.burst('✧');ctx.complete('marketing','名字找回来了。');return}draw();
   el.querySelector('.retro-shop-window')?.scrollIntoView?.({block:'nearest'});
  }
- draw();if(hasAllFailures(ctx.state.endings)&&!ctx.state.horrorUnlocked)queueMicrotask(()=>{if(over)return;over=true;ctx.state.horrorUnlocked=true;ctx.save();ctx.finishHorror()});return()=>{over=true;cancelAnimationFrame(badRaf);clearMoodEffects()};
+ draw();return()=>{over=true;clearMoodEffects()};
 }
