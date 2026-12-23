@@ -1,18 +1,18 @@
-import {mountPostcard} from './postcard-ending.mjs?v=64';
-import {christmasEnvelope} from './christmas-envelope.mjs?v=64';
-import {startTextColors,setDynamicHighlightNames} from './colored-words.mjs?v=64';
-import {bingoFigureMarkup} from './bingo-viewer.mjs?v=64';
-import {heroChrome,stageChrome,homeChristmasArt,createFestivalExperience} from './festival.mjs?v=64';
-import {playEffect} from './festival-audio.mjs?v=64';
-import {CONTENT,CHAPTERS} from './core.mjs?v=64';
-import {mountPacking,mountMaze,mountSea,mountPiano,mountMarketing} from './games.mjs?v=64';
-import {STORAGE_KEY,createInitialState,resetAdventureState,navigationItems,migrateStoredAdventure} from './story-state.mjs?v=64';
-import {playNameTheft,playMazeCrash,syncLostSleigh,clearStoryEffects} from './story-effects.mjs?v=64';
-import {createMusicPlayer} from './music.mjs?v=64';
-import {trackForScene} from './soundtrack.mjs?v=64';
-import {pageTheme,homeGiftRoute,homeEnvelopeRoute} from './ending-progress.mjs?v=64';
-import {applyRecoveryRequest} from './recovery.mjs?v=64';
-import {initConfessionProfile,getProfile,saveProfile,setRecipientName,getRecipient,getDisplayRecipient,getSender,buildPostcardParagraphs,buildShareUrl,cleanContactUrl} from './confession-config.mjs?v=64';
+import {mountPostcard} from './postcard-ending.mjs?v=65';
+import {christmasEnvelope} from './christmas-envelope.mjs?v=65';
+import {startTextColors,setDynamicHighlightNames} from './colored-words.mjs?v=65';
+import {bingoFigureMarkup} from './bingo-viewer.mjs?v=65';
+import {heroChrome,stageChrome,homeChristmasArt,createFestivalExperience} from './festival.mjs?v=65';
+import {playEffect} from './festival-audio.mjs?v=65';
+import {CONTENT,CHAPTERS} from './core.mjs?v=65';
+import {mountPacking,mountMaze,mountSea,mountPiano,mountMarketing} from './games.mjs?v=65';
+import {STORAGE_KEY,createInitialState,resetAdventureState,navigationItems,migrateStoredAdventure} from './story-state.mjs?v=65';
+import {playNameTheft,playMazeCrash,syncLostSleigh,clearStoryEffects} from './story-effects.mjs?v=65';
+import {createMusicPlayer} from './music.mjs?v=65';
+import {trackForScene} from './soundtrack.mjs?v=65';
+import {pageTheme,homeGiftRoute,homeEnvelopeRoute} from './ending-progress.mjs?v=65';
+import {applyRecoveryRequest} from './recovery.mjs?v=65';
+import {initConfessionProfile,getProfile,saveProfile,setRecipientName,getRecipient,getDisplayRecipient,getSender,buildPostcardParagraphs,buildShareUrl,cleanContactUrl} from './confession-config.mjs?v=65';
 
 const app = document.querySelector('#app'), sidebar = document.querySelector('#sidebar'), modalRoot = document.querySelector('#modal-root');
 const bootProfile = initConfessionProfile(window.location.href);
@@ -179,8 +179,9 @@ function renderHome(){
   const recRaw = getRecipient(state)||'Della', recDisplay = escapeHtml(getDisplayRecipient(state,'Della'));
   const postTag = escapeHtml(`FOR ${recRaw.toUpperCase()}`);
   const finished = !!state.done.ending;
-  app.innerHTML = header()+`<article class="panel"><h2 class="panel-heading">♫ One Dollar and Eighty-Seven Cents <span class="post-date">DEC. 24 / ${postTag}</span></h2><div class="post-intro">Dear <span class="red-text" data-recipient-name>${recDisplay}</span>,<br>Tomorrow is Christmas, and only <span class="red-text">$1.87</span> rests on the table.<br>Past the snowy window lies <span class="blue-text">Broadway</span>—and a <span class="green-text">gift worthy of Jim’s watch</span>.</div>${state.stolen&&!state.done.marketing&&!finished?'':christmasEnvelope({hasEndings:finished,opened:finished,recipientName:recRaw})}<div class="gift-caption">${finished?'✦ Unseal the hearth letter again anytime. ✦':'✧ A quiet parcel waits beneath the wax seal ✧'}</div><div class="center"><button class="primary-button" id="start-gift">${finished?'Open the Letter':state.stolen?'Continue Broadway':'Begin Christmas Eve'} →</button></div><p class="subtle-note">Turn on the music box for 19th-century Christmas carols.</p><div class="divider">✦ ♡ ✦</div><section class="home-memory-album" aria-label="Dillingham keepsakes"><p class="tiny-label center">THREE TINY KEEPSAKES</p><div class="memory-strip">${[0,1,2].map(n=>`<div class="polaroid">${art(n)}<p>${['$1.87 Pennies',"Della's Hair","Jim's Watch"][n]}</p></div>`).join('')}</div></section></article><article class="panel"><h2 class="panel-heading">☆ A Note by the Hearth</h2>${homeChristmasArt(state)}</article>`;
+  app.innerHTML = header()+`<article class="panel"><h2 class="panel-heading">♫ One Dollar and Eighty-Seven Cents <span class="post-date">DEC. 24 / ${postTag}</span></h2><div class="post-intro">Dear <span class="red-text" data-recipient-name>${recDisplay}</span>,<br>Tomorrow is Christmas, and only <span class="red-text">$1.87</span> rests on the table.<br>Past the snowy window lies <span class="blue-text">Broadway</span>—and a <span class="green-text">gift worthy of Jim’s watch</span>.</div>${state.stolen&&!state.done.marketing&&!finished?'':christmasEnvelope({hasEndings:finished,opened:finished,recipientName:recRaw})}<div class="gift-caption">${finished?'✦ Unseal the hearth letter again anytime. ✦':'✧ A quiet parcel waits beneath the wax seal ✧'}</div><div class="center"><button class="primary-button" id="start-gift">${finished?'Open the Letter':state.stolen?'Continue Broadway':'Begin Christmas Eve'} →</button></div><p class="subtle-note">Turn on the music box for 19th-century Christmas carols.</p><div class="home-customizer-callout"><span class="callout-copy"><strong>Personalise This 1905 Gift:</strong> rewrite names &amp; letter into a private link.</span><button type="button" class="home-share-cta" id="home-customizer">♡ Craft Your Own Magi Gift Link</button></div><div class="divider">✦ ♡ ✦</div><section class="home-memory-album" aria-label="Dillingham keepsakes"><p class="tiny-label center">THREE TINY KEEPSAKES</p><div class="memory-strip">${[0,1,2].map(n=>`<div class="polaroid">${art(n)}<p>${['$1.87 Pennies',"Della's Hair","Jim's Watch"][n]}</p></div>`).join('')}</div></section></article><article class="panel"><h2 class="panel-heading">☆ A Note by the Hearth</h2>${homeChristmasArt(state)}</article>`;
   app.querySelector('#start-gift').onclick = () => { const target = homeGiftRoute(state); target==='identity'?identity():navigate(target); };
+  app.querySelector('#home-customizer')?.addEventListener('click', openShareModal);
   const envelopeButton = app.querySelector('#open-envelope');
   if(envelopeButton) envelopeButton.onclick = () => {
     if(finished){ openLetterNext=true; navigate('ending'); return; }
@@ -335,7 +336,7 @@ function tutorPassCurrentStage(stage){
 }
 
 function renderMemories(){
-  const root = gameFrame('CHAPTER I / DILLINGHAM FLAT','Treasures of Dillingham Flat','Flip every keepsake face-up. Tapping a tile flips it and its neighbours.');
+  const root = gameFrame('CHAPTER I / DILLINGHAM FLAT','Treasures of Dillingham Flat','Flip all nine Christmas Eve keepsakes to replay how Della and Jim’s gifts came to be.');
   const clues = ['B','✧','I','♡','N','♫','G','☆','O'];
   const labels = ['$1.87 Pennies',"Della's Hair",'Gold Watch',"Sofronie's Sign",'Snowy Broadway','Tortoise Combs','Platinum Chain','Pier-Glass','Hearth'];
   const faces = new Set(state.memoryFaces??(state.done.memories?[...clues.keys()]:[]));
@@ -386,11 +387,11 @@ function navigate(stage,scroll=true){
   state.stage = stage; syncTheme(stage); save(); renderSidebar();
   if(stage==='home') renderHome();
   if(stage==='memories') renderMemories();
-  if(stage==='maze') cleanup = mountMaze(gameFrame('CHAPTER II / BROADWAY','Snowfall Over Broadway','Clear the four starred rooms to unlock the Dillingham Hearth.'),ctx);
-  if(stage==='packing') cleanup = mountPacking(gameFrame('ROOM 01 / GIFT CASE',"Della's Gift & Dressing Case",'Pack winter attire and Dillingham keepsakes inside the $8 flat.'),ctx);
-  if(stage==='sea') cleanup = mountSea(gameFrame('ROOM 02 / BROADWAY RUSH','Hurrying Down Snowy Broadway','Reach the Watch Shop before the closing bell chimes.'),ctx);
-  if(stage==='piano') cleanup = mountPiano(gameFrame('ROOM 03 / MUSIC BOX','Street-Corner Music Box','Play Pierpont’s 1857 Jingle Bells across four soft phrases.'),ctx);
-  if(stage==='marketing') cleanup = mountMarketing(gameFrame("ROOM 04 / MAGI'S DILEMMA","The Magi's Dilemma on Broadway",'Balance devotion, dignity, warmth, and wisdom.'),ctx);
+  if(stage==='maze') cleanup = mountMaze(gameFrame('CHAPTER II / BROADWAY','Snowfall Over Broadway','Replay four Christmas Eve memories across Broadway to unlock the Dillingham Hearth.'),ctx);
+  if(stage==='packing') cleanup = mountPacking(gameFrame('ROOM 01 / GIFT CASE',"Della's Gift & Dressing Case",'Memory I: arrange the winter coat, watch, combs, and $1.87 keepsakes from that Eve.'),ctx);
+  if(stage==='sea') cleanup = mountSea(gameFrame('ROOM 02 / BROADWAY RUSH','Hurrying Down Snowy Broadway','Memory II: hurry past snowy Broadway with $21.87 to buy the $21 platinum chain.'),ctx);
+  if(stage==='piano') cleanup = mountPiano(gameFrame('ROOM 03 / MUSIC BOX','Street-Corner Music Box','Memory III: replay Pierpont’s 1857 Jingle Bells by the snowy street-corner music box.'),ctx);
+  if(stage==='marketing') cleanup = mountMarketing(gameFrame("ROOM 04 / MAGI'S DILEMMA","The Magi's Dilemma on Broadway",'Memory IV: relive eight turning points—from Mme. Sofronie’s salon to Jim’s return at seven.'),ctx);
   if(stage==='ending') renderEnding();
   const tutorPassBtn = app.querySelector('#tutor-pass-btn');
   if(tutorPassBtn) tutorPassBtn.onclick = () => tutorPassCurrentStage(stage);
@@ -433,6 +434,12 @@ const lights = document.createElement('div'); lights.className = 'winter-lights'
 lights.innerHTML = Array.from({length:28},(_,i)=>`<i style="--bulb-color:${['#e7b683','#c98191','#b5d4b3','#9fc4dc'][i%4]};--bulb-delay:${i*.17}s"></i>`).join('');
 document.body.appendChild(lights);
 document.querySelector('#footer-customizer')?.addEventListener('click',openShareModal);
+document.querySelector('#floating-reset-btn')?.addEventListener('click', () => {
+  modal('Reset Progress', 'Clear saved stage progress and return to Christmas Eve 1905?', [
+    { label: 'Reset Progress', action: () => { resetWebsite(); toast('Progress reset to Christmas Eve 1905.'); } },
+    { label: 'Cancel', action: () => {} }
+  ]);
+});
 syncRecipientGlobals();
 navigate(state.stage,false);
 if(state.stage!=='piano' && !musicPlayer.playing) setMusicMode(trackForScene(state.stage,pageTheme(state,state.stage),state),true);

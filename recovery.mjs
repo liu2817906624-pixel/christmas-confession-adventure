@@ -1,4 +1,4 @@
-import {resetAdventureState} from './story-state.mjs?v=64';
+import {resetAdventureState} from './story-state.mjs?v=65';
 export function applyRecoveryRequest(state,href){
   const url=new URL(href),mode=url.searchParams.get('recover');
   if(!['map','home','reset'].includes(mode))return null;

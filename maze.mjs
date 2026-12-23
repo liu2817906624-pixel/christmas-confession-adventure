@@ -1,11 +1,11 @@
-import {drawColoredText} from './colored-words.mjs?v=64';
-import {knownRooms,followCamera,screenToTile} from './map-progress.mjs?v=64';
-import {drawRoomProp,drawWalker} from './world-art.mjs?v=64';
-import {CONTENT} from './core.mjs?v=64';
-import {isInitialMaze,roomPalette,hasPlayedMarketing,promptMarketingReplay} from './story-state.mjs?v=64';
-import {addSleighWreck} from './story-effects.mjs?v=64';
-import {ROOM_NAMES,roomFromTile} from './hidden-rules.mjs?v=64';
-import {getRecipient,getSender} from './confession-config.mjs?v=64';
+import {drawColoredText} from './colored-words.mjs?v=65';
+import {knownRooms,followCamera,screenToTile} from './map-progress.mjs?v=65';
+import {drawRoomProp,drawWalker} from './world-art.mjs?v=65';
+import {CONTENT} from './core.mjs?v=65';
+import {isInitialMaze,roomPalette,hasPlayedMarketing,promptMarketingReplay} from './story-state.mjs?v=65';
+import {addSleighWreck} from './story-effects.mjs?v=65';
+import {ROOM_NAMES,roomFromTile} from './hidden-rules.mjs?v=65';
+import {getRecipient,getSender} from './confession-config.mjs?v=65';
 
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const GLYPHS = {B:['1110','1001','1110','1001','1110'],I:['111','010','010','010','111'],N:['1001','1101','1011','1001','1001'],G:['0111','1000','1011','1001','0111'],O:['0110','1001','1001','1001','0110']};

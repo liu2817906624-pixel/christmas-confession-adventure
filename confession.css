@@ -188,53 +188,140 @@
   flex: 0 0 auto;
   display: inline-flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 3px;
-  padding: 7px 12px;
+  align-items: center;
+  gap: 5px;
+  min-width: 184px;
+  padding: 12px 20px;
   background: linear-gradient(180deg, #fff6dc, #f3e0b5);
-  border: 1.5px dashed #9a2639;
-  border-radius: 4px;
+  border: 2px dashed #9a2639;
+  border-radius: 6px;
   color: #7a1828;
-  box-shadow: 2px 2px 0 #cdb28a;
+  box-shadow: 3px 3px 0 #c6a87c;
+  cursor: pointer;
   transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
 .tutor-pass-btn:hover {
   background: linear-gradient(180deg, #fffbef, #ebd29d);
-  transform: translateY(-1px);
-  box-shadow: 3px 3px 0 #c1a074;
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 #b89463;
 }
 
 .tutor-pass-btn:active {
   transform: translateY(0);
-  box-shadow: 1px 1px 0 #cdb28a;
+  box-shadow: 1px 1px 0 #c6a87c;
 }
 
 .tutor-pass-tag {
-  font: bold 8.5px/1 Verdana, sans-serif;
-  letter-spacing: 1.4px;
+  font: bold 11px/1 Verdana, sans-serif;
+  letter-spacing: 1.6px;
   color: #fffbea;
   background: #9a2639;
-  padding: 2px 5px;
-  border-radius: 2px;
+  padding: 4px 9px;
+  border-radius: 3px;
 }
 
 .tutor-pass-label {
-  font: bold 12px/1.25 Georgia, serif;
+  font: bold 17px/1.2 Georgia, serif;
   color: #7a1828;
   white-space: nowrap;
 }
 
 .maze-next-btn {
   align-self: center;
-  padding: 6px 11px;
-  font: bold 11px/1.2 Georgia, serif;
+  padding: 8px 14px;
+  font: bold 13px/1.2 Georgia, serif;
   color: #fffbea;
   background: linear-gradient(180deg, #b83345, #8e1e2e);
   border: 1px solid #6e1522;
   border-radius: 3px;
   box-shadow: 1px 2px 0 #ccb99d;
   white-space: nowrap;
+}
+
+.home-customizer-callout {
+  margin: 16px auto 6px;
+  padding: 12px 16px;
+  border: 1.5px solid #c99d4a;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #fffaf0, #f7ebd0);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 2px 2px 0 #d9c5a0;
+}
+
+.callout-copy {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #5a3d3c;
+  text-align: left;
+  flex: 1 1 240px;
+}
+
+.home-share-cta {
+  padding: 9px 15px;
+  font: bold 13px/1.2 Georgia, serif;
+  color: #fffbea;
+  background: linear-gradient(180deg, #b83345, #8e1e2e);
+  border: 1.5px solid #6e1522;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 #c9b08a;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.home-share-cta:hover {
+  background: linear-gradient(180deg, #c73c4f, #9c2234);
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 #bea076;
+}
+
+.floating-reset-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  padding: 10px 16px;
+  font: bold 13px/1.2 Georgia, serif;
+  color: #7a1828;
+  background: linear-gradient(180deg, #fff8e6, #f0dcb0);
+  border: 1.5px solid #9a2639;
+  border-radius: 6px;
+  box-shadow: 2px 3px 0 rgba(70, 22, 30, 0.28);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.floating-reset-btn:hover {
+  background: linear-gradient(180deg, #fffdf4, #e7ce96);
+  transform: translateY(-1px);
+  box-shadow: 3px 4px 0 rgba(70, 22, 30, 0.34);
+}
+
+.floating-reset-btn:active {
+  transform: translateY(0);
+  box-shadow: 1px 2px 0 rgba(70, 22, 30, 0.24);
+}
+
+.night-mode .floating-reset-btn {
+  background: linear-gradient(180deg, #4b313e, #372330);
+  border-color: #e4b87e;
+  color: #f8e4bc;
+  box-shadow: 2px 3px 0 rgba(10, 14, 22, 0.55);
+}
+
+.night-mode .home-customizer-callout {
+  background: linear-gradient(180deg, #3b2a34, #2f212b);
+  border-color: #d8a65a;
+  box-shadow: 2px 2px 0 #131a26;
+}
+
+.night-mode .callout-copy {
+  color: #f4e8d2;
 }
 
 .maze-next-btn:hover {
@@ -261,6 +348,14 @@
     grid-template-columns: 1fr;
   }
   .tutor-pass-btn {
-    align-items: flex-start;
+    align-items: center;
+    min-width: 156px;
+    padding: 10px 14px;
+  }
+  .floating-reset-btn {
+    right: 12px;
+    bottom: 12px;
+    padding: 8px 12px;
+    font-size: 12px;
   }
 }

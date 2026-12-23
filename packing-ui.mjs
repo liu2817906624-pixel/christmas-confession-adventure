@@ -1,5 +1,5 @@
-import {PIECES,CASE_CELLS,SOLUTION,transformed,placedCells,canPlace,packingChecks,key} from './core.mjs?v=64';
-import {createPackingInventory,FIXED_ITEMS,pieceArt} from './packing.mjs?v=64';
+import {PIECES,CASE_CELLS,SOLUTION,transformed,placedCells,canPlace,packingChecks,key} from './core.mjs?v=65';
+import {createPackingInventory,FIXED_ITEMS,pieceArt} from './packing.mjs?v=65';
 
 export function mountPacking(el,ctx){
   const inventory = createPackingInventory(); let hover = null;

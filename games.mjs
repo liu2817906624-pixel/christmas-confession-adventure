@@ -1,14 +1,14 @@
-import {floatNote} from './festival.mjs?v=64';
-import {createShopDisplay,shopDecision,shopWindow,audienceFace,commentFace} from './shop-art.mjs?v=64';
-import {CONTENT,PHRASES,MARKETING,GROUPS,evaluateEnding,applyDecision} from './core.mjs?v=64';
-import {moodChanges} from './story-state.mjs?v=64';
-import {playMoodEffects} from './story-effects.mjs?v=64';
-import {getSender} from './confession-config.mjs?v=64';
+import {floatNote} from './festival.mjs?v=65';
+import {createShopDisplay,shopDecision,shopWindow,audienceFace,commentFace} from './shop-art.mjs?v=65';
+import {CONTENT,PHRASES,MARKETING,GROUPS,evaluateEnding,applyDecision} from './core.mjs?v=65';
+import {moodChanges} from './story-state.mjs?v=65';
+import {playMoodEffects} from './story-effects.mjs?v=65';
+import {getSender} from './confession-config.mjs?v=65';
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-export {mountPacking} from './packing-ui.mjs?v=64';
-export {mountSea} from './sea.mjs?v=64';
-export {mountMaze} from './maze.mjs?v=64';
+export {mountPacking} from './packing-ui.mjs?v=65';
+export {mountSea} from './sea.mjs?v=65';
+export {mountMaze} from './maze.mjs?v=65';
 
 let audioContext;
 export function playTone(note,duration=.42,delay=0){
