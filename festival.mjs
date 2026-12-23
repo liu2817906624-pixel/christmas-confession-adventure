@@ -1,6 +1,6 @@
-import {playEffect,setAmbience,setEffectsEnabled,effectsEnabled,effectForControl} from './festival-audio.mjs?v=65';
-import {sticker,touchable,activateKeepsake,controlSpark,clearKeepsakes} from './keepsakes.mjs?v=65';
-import {getSender} from './confession-config.mjs?v=65';
+import {playEffect,setAmbience,setEffectsEnabled,effectsEnabled,effectForControl} from './festival-audio.mjs?v=66';
+import {sticker,touchable,activateKeepsake,controlSpark,clearKeepsakes} from './keepsakes.mjs?v=66';
+import {getSender} from './confession-config.mjs?v=66';
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const root = 'assets/expanded/';
 const STAGES = {

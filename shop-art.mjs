@@ -1,5 +1,5 @@
-import {shopOutcome} from './shop-outcomes.mjs?v=65';
-import {shopActor,shopPortrait} from './shop-cast.mjs?v=65';
+import {shopOutcome} from './shop-outcomes.mjs?v=66';
+import {shopActor,shopPortrait} from './shop-cast.mjs?v=66';
 
 export function createShopDisplay(){ return{colorful:false,park:false,mall:false,snow:false,tools:false,open:true,help:false,promo:false}; }
 export function shopDecision(display,turn,choice){
