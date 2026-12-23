@@ -2,84 +2,160 @@ export const CONTENT = {
   photos: Array(9).fill(null),
   mapImage: null,
   originalBingo: 'assets/bingo-card.svg',
-  // Add supplied, licensed audio files here to replace the built-in Web Audio guide tones.
+  // Add licensed audio clips here to override the built-in Web Audio guide tones.
   phraseAudio: [null,null,null,null],
-  sender: '',
-  letter: ['圣诞快乐！','本来只是想把一句祝福送给你，没想到绕了这么远的路。','不过，能和你一起收拾行李、追赶圣诞老人、弹完一首歌，再把这场小小的混乱变好，好像也很值得。','那张相识时的 BINGO，让我有了认识你的机会。','愿你的新一年，有想去的地方，有喜欢的旋律，有被认真回应的心愿。也愿未来的故事里，我们还可以一起闯关。','希望以后还有机会一起玩 BINGO，说不定哪天就把这张卡全连起来了。','这一次，名字写对了，祝福也终于送到你手里。♡']
+  sender: 'Jim',
+  letter: [
+    'Merry Christmas, Della.',
+    'You sold your shining cascade of hair for twenty dollars to buy the platinum fob chain my watch deserved.',
+    'Yet I pawned that very gold heirloom so the jeweled tortoise-shell combs you admired on Broadway could finally rest in your curls.',
+    'For tonight, our gifts are too rare to use—and yet they prove we traded our dearest treasures solely for each other.',
+    'The old flat holds only two chops upon the stove, and the snow falls softly past the pier-glass mirror.',
+    'Let us put away our presents and keep the warmth they carry.',
+    'Of all who give gifts on Christmas Eve, we may be the wisest. ♡'
+  ]
 };
-export const CHAPTERS=[['home','圣诞来信','✉'],['memories','相识的碎片','▧'],['maze','BINGO 迷宫','✣'],['packing','旅行的行李','▣'],['sea','追赶圣诞老人','⚓'],['piano','心愿的旋律','♫'],['marketing','圣诞礼品店','♧'],['ending','给你的祝福','♡']];
-const item=(id,name,color,cells,pos,ports={})=>({id,name,color,cells,pos,ports});
-export const PIECES=[
- item('brush','牙刷','#92ad9c',[[0,0],[1,0],[2,0]],[0,0],{head:[2,0,1,0]}),
- item('paste','牙膏','#c0807e',[[0,0],[1,0]],[3,0],{tail:[1,0,1,0]}),
- item('cup','杯子','#cba769',[[0,0],[1,0],[0,1],[1,1],[2,1]],[5,0],{mouth:[0,0,-1,0]}),
- item('wire1','电线 A','#8797a8',[[0,0],[1,0],[1,1],[1,2],[2,2]],[1,2]),
- item('wire2','电线 B','#9c8bad',[[0,0],[0,1],[1,1],[2,1],[2,2]],[4,1]),
- item('plug1','插头 A','#a89987',[[0,0]],[0,2],{tail:[0,0,1,0]}),
- item('plug2','插头 B','#aa907e',[[0,0]],[3,1],{tail:[0,0,1,0]}),
- item('phone','手机','#768d82',[[0,0],[0,1]],[4,4],{charge:[0,0,-1,0]}),
- item('laptop','电脑','#8493a1',[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],[7,3],{charge:[0,0,-1,0]}),
- item('hat','帽子','#c19c79',[[0,1],[1,0],[1,1]],[0,4]),
- item('coat','大衣','#b86e77',[[0,0],[1,0],[2,0],[3,0],[1,1],[2,1],[1,2],[2,2]],[0,6]),
- item('pants','裤子','#b75866',[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]],[4,6]),
- item('boot1','L 靴子','#957860',[[0,0],[0,1],[1,1]],[6,7]),
- item('boot2','J 靴子','#9f8269',[[1,0],[1,1],[0,1]],[6,5]),
- item('crystal','水晶 Crystal','#a1c6c8',[[0,0]],[0,1])
+export const CHAPTERS = [
+  ['home','The $1.87 Eve','✉'],
+  ['memories','Dillingham Treasures','▧'],
+  ['maze','Snowy Broadway','✣'],
+  ['packing','Gift Case','▣'],
+  ['sea','Broadway Rush','★'],
+  ['piano','Music Box','♫'],
+  ['marketing',"Magi's Dilemma",'♧'],
+  ['ending','The Wisest Gifts','♡']
 ];
-export const key=(x,y)=>`${x},${y}`;
-export const SOLUTION=Object.fromEntries(PIECES.map(p=>[p.id,{x:p.pos[0],y:p.pos[1],r:0}]));
-export const CASE_CELLS=new Set(PIECES.flatMap(p=>p.cells.map(([x,y])=>key(x+p.pos[0],y+p.pos[1]))));
+const item = (id,name,color,cells,pos,ports={}) => ({id,name,color,cells,pos,ports});
+export const PIECES = [
+  item('chain','Platinum Chain','#b4bcc4',[[0,0],[1,0],[2,0]],[0,0],{head:[2,0,1,0]}),
+  item('clasp','Watch Clasp','#d4a85d',[[0,0],[1,0]],[3,0],{tail:[1,0,1,0]}),
+  item('watch','Gold Watch','#c9a359',[[0,0],[1,0],[0,1],[1,1],[2,1]],[5,0],{mouth:[0,0,-1,0]}),
+  item('ribbon1','Silk Ribbon A','#a4475a',[[0,0],[1,0],[1,1],[1,2],[2,2]],[1,2]),
+  item('ribbon2','Silk Ribbon B','#527866',[[0,0],[0,1],[1,1],[2,1],[2,2]],[4,1]),
+  item('seal1','Wax Seal A','#953949',[[0,0]],[0,2],{tail:[0,0,1,0]}),
+  item('seal2','Wax Seal B','#883242',[[0,0]],[3,1],{tail:[0,0,1,0]}),
+  item('combbox','Comb Case','#7e4c59',[[0,0],[0,1]],[4,4],{charge:[0,0,-1,0]}),
+  item('watchbox','Watch Box','#6b4c3d',[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],[7,3],{charge:[0,0,-1,0]}),
+  item('hat','Brown Hat','#8a6346',[[0,1],[1,0],[1,1]],[0,4]),
+  item('jacket','Brown Jacket','#7a5239',[[0,0],[1,0],[2,0],[3,0],[1,1],[2,1],[1,2],[2,2]],[0,6]),
+  item('skirt','Wool Skirt','#6a3a44',[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]],[4,6]),
+  item('boot1','Left Boot','#594034',[[0,0],[0,1],[1,1]],[6,7]),
+  item('boot2','Right Boot','#664a3c',[[1,0],[1,1],[0,1]],[6,5]),
+  item('purse','$1.87 Purse','#b08b57',[[0,0]],[0,1])
+];
+export const key = (x,y) => `${x},${y}`;
+export const SOLUTION = Object.fromEntries(PIECES.map(p => [p.id,{x:p.pos[0],y:p.pos[1],r:0}]));
+export const CASE_CELLS = new Set(PIECES.flatMap(p => p.cells.map(([x,y]) => key(x+p.pos[0],y+p.pos[1]))));
 export function transformed(piece,r=0){
- const turn=(x,y)=>{for(let n=0;n<r%4;n++)[x,y]=[-y,x];return[x,y]};
- const cells=piece.cells.map(([x,y])=>turn(x,y));const minX=Math.min(...cells.map(c=>c[0])),minY=Math.min(...cells.map(c=>c[1]));
- const ports=Object.fromEntries(Object.entries(piece.ports).map(([k,[x,y,dx,dy]])=>{const p=turn(x,y),v=turn(dx,dy);return[k,[p[0]-minX,p[1]-minY,...v]]}));
- return{cells:cells.map(([x,y])=>[x-minX,y-minY]),ports};
+  const turn=(x,y)=>{for(let n=0;n<r%4;n++)[x,y]=[-y,x];return[x,y]};
+  const cells=piece.cells.map(([x,y])=>turn(x,y));
+  const minX=Math.min(...cells.map(c=>c[0])),minY=Math.min(...cells.map(c=>c[1]));
+  const ports=Object.fromEntries(Object.entries(piece.ports).map(([k,[x,y,dx,dy]])=>{const p=turn(x,y),v=turn(dx,dy);return[k,[p[0]-minX,p[1]-minY,...v]]}));
+  return{cells:cells.map(([x,y])=>[x-minX,y-minY]),ports};
 }
-export function placedCells(id,placement){if(!placement)return[];const p=PIECES.find(p=>p.id===id);return transformed(p,placement.r).cells.map(([x,y])=>[x+placement.x,y+placement.y])}
-export function canPlace(id,placement,all){const occupied=new Set(Object.entries(all).filter(([k])=>k!==id).flatMap(([k,v])=>placedCells(k,v).map(([x,y])=>key(x,y))));return placedCells(id,placement).every(([x,y])=>CASE_CELLS.has(key(x,y))&&!occupied.has(key(x,y)))}
-function port(id,name,all){if(!all[id])return null;const a=all[id],p=transformed(PIECES.find(p=>p.id===id),a.r).ports[name];return[p[0]+a.x,p[1]+a.y,p[2],p[3]]}
+export function placedCells(id,placement){
+  if(!placement)return[];
+  const p=PIECES.find(p=>p.id===id);
+  return transformed(p,placement.r).cells.map(([x,y])=>[x+placement.x,y+placement.y]);
+}
+export function canPlace(id,placement,all){
+  const occupied=new Set(Object.entries(all).filter(([k])=>k!==id).flatMap(([k,v])=>placedCells(k,v).map(([x,y])=>key(x,y))));
+  return placedCells(id,placement).every(([x,y])=>CASE_CELLS.has(key(x,y))&&!occupied.has(key(x,y)));
+}
+function port(id,name,all){
+  if(!all[id])return null;
+  const a=all[id],p=transformed(PIECES.find(p=>p.id===id),a.r).ports[name];
+  return[p[0]+a.x,p[1]+a.y,p[2],p[3]];
+}
 const same=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1];
 const adjacent=(a,b)=>a&&b&&Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])===1;
 function touches(a,b,all){return placedCells(a,all[a]).some(c=>placedCells(b,all[b]).some(d=>adjacent(c,d)))}
 function endpoints(id,all){const cells=placedCells(id,all[id]);return cells.filter(c=>cells.filter(d=>adjacent(c,d)).length===1)}
 export function packingChecks(all){
- const head=port('brush','head',all),tail=port('paste','tail',all),mouth=port('cup','mouth',all);
- const wash=!!head&&!!tail&&!!mouth&&placedCells('paste',all.paste).some(p=>same(p,[head[0]+head[2],head[1]+head[3]]))&&same([tail[0]+tail[2],tail[1]+tail[3]],mouth)&&same([mouth[0]+mouth[2],mouth[1]+mouth[3]],tail);
- const circuit=(device)=>{const d=port(device,'charge',all);if(!d)return[];return['wire1','wire2'].flatMap(w=>{const ends=endpoints(w,all);if(ends.length!==2)return[];return['plug1','plug2'].flatMap(p=>{const pp=port(p,'tail',all);if(!pp)return[];return ends.some((a,i)=>same([pp[0]+pp[2],pp[1]+pp[3]],a)&&same([d[0]+d[2],d[1]+d[3]],ends[1-i]))?[{wire:w,plug:p}]:[]})})};
- const a=circuit('phone'),b=circuit('laptop');const both=a.some(x=>b.some(y=>x.wire!==y.wire&&x.plug!==y.plug));
- const clothing=touches('hat','coat',all)&&touches('coat','pants',all)&&touches('pants','boot1',all)&&touches('pants','boot2',all);
- return[{label:'牙刷头 → 牙膏 → 杯口',ok:wash},{label:'手机与电脑各连好一条供电线',ok:both},{label:'帽子 → 大衣 → 裤子 → 两只靴子',ok:clothing},{label:`行李全部放好（${Object.keys(all).length}/15）`,ok:Object.keys(all).length===15}];
+  const head=port('chain','head',all),tail=port('clasp','tail',all),mouth=port('watch','mouth',all);
+  const heirloom=!!head&&!!tail&&!!mouth&&placedCells('clasp',all.clasp).some(p=>same(p,[head[0]+head[2],head[1]+head[3]]))&&same([tail[0]+tail[2],tail[1]+tail[3]],mouth)&&same([mouth[0]+mouth[2],mouth[1]+mouth[3]],tail);
+  const tied=(box)=>{const d=port(box,'charge',all);if(!d)return[];return['ribbon1','ribbon2'].flatMap(w=>{const ends=endpoints(w,all);if(ends.length!==2)return[];return['seal1','seal2'].flatMap(p=>{const pp=port(p,'tail',all);if(!pp)return[];return ends.some((a,i)=>same([pp[0]+pp[2],pp[1]+pp[3]],a)&&same([d[0]+d[2],d[1]+d[3]],ends[1-i]))?[{wire:w,plug:p}]:[]})})};
+  const a=tied('combbox'),b=tied('watchbox');
+  const both=a.some(x=>b.some(y=>x.wire!==y.wire&&x.plug!==y.plug));
+  const outfit=touches('hat','jacket',all)&&touches('jacket','skirt',all)&&touches('skirt','boot1',all)&&touches('skirt','boot2',all);
+  return[
+    {label:'Platinum Chain → Clasp → Gold Watch',ok:heirloom},
+    {label:'Tie Comb Case & Watch Box to seals',ok:both},
+    {label:'Hat → Jacket → Skirt → Both Boots',ok:outfit},
+    {label:`All keepsakes packed (${Object.keys(all).length}/15)`,ok:Object.keys(all).length===15}
+  ];
 }
-export const PHRASES=[
- {en:'Jingle bells, jingle bells',zh:'铃儿响，铃儿响，雪夜星光亮',notes:[71,71,71,71,71,71]},
- {en:'Jingle all the way',zh:'一路清脆歌声扬，心意送身旁',notes:[71,74,67,69,71]},
- {en:'Oh what fun it is to ride',zh:'乘着像素小雪橇，穿过旧街巷',notes:[72,72,72,72,71,71]},
- {en:'In a one-horse open sleigh',zh:'愿把这封圣诞信，轻轻交给你',notes:[71,69,69,71,69,74]}
+export const PHRASES = [
+  {en:'Jingle bells, jingle bells',sub:'Coins counted gently by the mirror light.',notes:[71,71,71,71,71,71]},
+  {en:'Jingle all the way',sub:'Snowflakes drift down Broadway Avenue.',notes:[71,74,67,69,71]},
+  {en:'Oh what fun it is to ride',sub:'A platinum chain tucked warm inside.',notes:[72,72,72,72,71,71]},
+  {en:'In a one-horse open sleigh',sub:'Home to the hearth where Jim awaits.',notes:[71,69,69,71,69,74]}
 ];
-// These are original, simplified guide tones; replace with supplied recordings for song playback.
-export const MARKETING=[
- {user:'圣诞小店 · 装修区',icon:'✦',text:'「圣诞节就应该花花绿绿、越热闹越好！」',choices:[['让整个网页都闪起来',[-13,17,-20,16],'男人和老人喜欢这次热闹的装饰；小孩和女人被满屏动画分散了注意。'],['用彩色边框，保留清楚的商品区',[4,-3,4,-3],'装饰有节日气氛，商品也容易找到。'],['改成全白页面，撤掉圣诞装饰',[-10,-7,5,-8],'页面变清爽了，也少了一些圣诞期待。']]},
- {user:'放学路上的小朋友',icon:'☃',text:'「公园里能不能有一棵超大的圣诞树？」',choices:[['在公园种一棵，留出无障碍通道',[14,-4,-3,12],'小孩和老人都在公园收到了圣诞气氛。'],['把圣诞树放在商场',[12,1,13,-7],'商场里的小孩和女人更开心了。'],['今年不安排公共圣诞树',[-12,4,3,-10],'没有布置圣诞树，也错过了公共空间里的期待。']]},
- {user:'想看雪的同学',icon:'❄',text:'「可以让整座城市都下雪吗？每天都下！」',choices:[['全城连续降雪',[17,-4,4,-20],'小孩欢呼；老人担心路滑，不敢出门。'],['做一个定时开放的玩雪区',[4,-2,2,0],'想玩雪的人有了去处，其他道路保持安全。'],['关闭所有雪景活动',[-15,5,-5,9],'老人更安心了，小孩很失落。']]},
- {user:'购物车里的大朋友',icon:'▣',text:'「我想要实用一点的礼物，可以给我一套工具吗？」',choices:[['送出工具，并开放实用礼物专区',[-4,16,-10,2],'男人找到实用礼物，其他人觉得自己的需求被忽略了一点。'],['提供工具、手作和日用品兑换券',[-3,4,2,-2],'送对礼物，也给其他人保留选择。'],['送同款粉色装饰玩偶',[8,-15,8,-6],'有人喜欢玩偶，但提出需求的人没被听见。']]},
- {user:'一条被顶到首页的评论',icon:'♡',text:'「只给我们这一群人送礼就够了，其他人不要来！」',choices:[['照着热评做，开设专属入口',[-16,-13,22,-12],'女人短暂兴奋，其他访客被排除在外。'],['保留个人推荐，欢迎所有人',[2,2,-3,2],'推荐可以个性化，善意不需要排他。'],['取消所有个人推荐',[0,-5,-16,6],'少了偏袒，也让一些合理需求失去了回应。']]},
- {user:'第一次在网上下单的奶奶',icon:'✉',text:'「字太小啦，付款也找不到。可以帮帮我吗？」',choices:[['增大字号，简化结账，提供人工帮助',[1,-2,1,4],'大家都更容易完成购物了。'],['送她一份礼物，但页面保持原样',[0,-3,-10,5],'礼物送到了，下一次购物还是很困难。'],['让她去问年轻人',[-4,3,-4,-18],'被拒绝的人关掉了网页。']]},
- {user:'圣诞老人 · 直播间',icon:'♧',text:'「礼物越多越好吗？那就一直弹窗，催大家下单！」',choices:[['每五秒弹一次限时抢购',[10,6,-20,-15],'有人被促销吸引，也有人厌烦地关闭网页。'],['只提醒一次，清楚说明价格与送达时间',[-2,1,-2,1],'信息清楚，大家可以按自己的节奏决定。'],['不提供任何配送说明',[-6,-7,-5,-6],'访客不知道礼物能否赶上圣诞节。']]},
- {user:'圣诞愿望收件箱',icon:'☆',text:'「最后一批礼物要到了。你会怎样回应大家的心愿？」',choices:[['增加儿童试玩区',[12,-6,-5,-7],'给小孩更多惊喜，也占用了一部分公共空间。'],['增加实用礼物与快捷取货',[-7,12,4,-5],'大朋友更方便，孩子和老人少了一点照顾。'],['增加长者配送与大字祝福卡',[-6,-5,-4,13],'老人的需求得到了特别回应。'],['保留礼物选择，四组各开一个反馈窗口',[2,2,2,2],'每个人都被认真听见，圣诞节也慢慢回到平衡。']]}
+// Public-domain melody Jingle Bells (Pierpont, 1857)
+export const MARKETING = [
+  {user:'Madame Sofronie',icon:'✂',text:'"Buy the brown curls for twenty dollars? Shall I rush the cut?"',choices:[
+    ['Cut fast for extra coin',[-12,16,-18,14],'Quick profit pleased pride, yet left the moment cold.'],
+    ['Take a quiet breath and honor the sacrifice',[4,-2,4,-2],'Both dignity and devotion stayed gentle.'],
+    ['Turn back empty-handed',[-10,-6,4,-8],'The hair stayed safe, yet the watch went bare.']
+  ]},
+  {user:'Broadway Watchmaker',icon:'◷',text:'"This $21 platinum fob suits a kingly watch. How shall I wrap it?"',choices:[
+    ['Plain parchment with honest care',[12,-3,-2,11],'Warmth and devotion shone without boasting.'],
+    ['Gilded box with steep ribbon fee',[10,2,11,-6],'Pretty wrapping, though heavy on pennies.'],
+    ['No wrapping—slip it loose',[-11,4,2,-9],'Safe coin, yet a tender moment felt rushed.']
+  ]},
+  {user:'The Pier-Glass Mirror',icon:'▯',text:'"My curls are short now. Will Jim still think me dear?"',choices:[
+    ['Hide in the dark parlor',[16,-4,4,-18],'Fear grew loud while warm trust waited.'],
+    ['Meet him honestly by lamplight',[4,-2,2,1],'Honesty kept the hearth steady and kind.'],
+    ['Lock the mirror behind a curtain',[-14,4,-4,8],'Calm at first, yet quiet sorrow lingered.']
+  ]},
+  {user:'Evening Hearth',icon:'♨',text:'"Chops are sizzling. Do we light one candle or every stub?"',choices:[
+    ['Burn every stub at once',[-4,15,-9,2],'Bright for a minute, dim before midnight.'],
+    ['Save one warm lamp for supper',[-2,4,2,-1],'Enough golden light for two quiet hearts.'],
+    ['Sit in the cold dusk',[8,-14,7,-5],'Thrifty, yes, though chilly and bare.']
+  ]},
+  {user:'Broadway Window',icon:'♡',text:'"Only grand fortunes belong beneath these lights!"',choices:[
+    ['Believe love must cost a fortune',[-15,-12,20,-11],'Glitter dazzled, yet humble love felt shut out.'],
+    ['Honor quiet gifts of every size',[2,2,-2,2],'Kindness needed no velvet price tag.'],
+    ['Close every shop curtain early',[0,-5,-15,6],'Quiet streets lost their festive spark.']
+  ]},
+  {user:'Neighbour Mrs. Higgins',icon:'✉',text:'"I dropped my shawl on the icy stair. Lend a hand?"',choices:[
+    ['Guide her gently to her door',[1,-2,2,4],'Shared warmth brightened the whole landing.'],
+    ['Nod politely and hurry past',[0,-3,-9,5],'Time saved, neighbourly cheer missed.'],
+    ['Shut the latch against the draft',[-4,3,-4,-16],'Warmth locked inside grew lonely fast.']
+  ]},
+  {user:'Street-Corner Caroler',icon:'♫',text:'"Shall we sing softer beside the resting flats?"',choices:[
+    ['Ring bells loud for coins',[10,6,-18,-14],'Loud notes woke tired sleepers upstairs.'],
+    ['Sing one gentle verse in tune',[-1,1,-1,2],'Sweet music drifted gently through the snow.'],
+    ['Pack up the songbook early',[-6,-6,-5,-6],'Broadway fell silent before Eve arrived.']
+  ]},
+  {user:'Dillingham Threshold',icon:'☆',text:'"Jim turns the latchkey. How will you greet him?"',choices:[
+    ['Hold out the watch chain first',[11,-5,-5,-6],'Eager joy, a heartbeat before understanding.'],
+    ['Hide the short curls nervously',[-6,11,4,-5],'Awkward quiet clouded the doorway.'],
+    ['Speak softly about the sacrifice',[-5,-4,-4,12],'Tender words met the cold night air.'],
+    ['Smile, listen, and open both gifts together',[2,2,2,2],'Every feeling stayed in gentle balance.']
+  ]}
 ];
-export const GROUPS=['小孩','男人','女人','老年人'];
-const FAILURE_STORIES=[
- ['被遗忘的童年','玩具区撤掉了试玩桌，货架上摆满「儿童成长效率套装」。驯鹿给一个孩子递来计算器，他按了半天，找不到能让木马再转一圈的键。'],
- ['永远不打烊的游乐场','旋转木马全天营业。孩子刚说「我想回家」，出口的屏幕就弹出「续玩可领双倍积分」。圣诞老人把这叫作留存率。'],
- ['关掉的购物车','平台把退货入口藏了七层，结账却只要一秒。购物车里的轮子还在转，顾客已经推着真的购物车去了街角小店。'],
- ['只有实用礼物的圣诞节','驯鹿拆开袜子，得到一份牙刷三年续订计划。礼品部开香槟庆祝零浪费，当晚只有包装纸进了回收站。'],
- ['没有被听见的愿望','当时许下的承诺又转头当没说过，情绪就这么被忽视。包容难道只能换来不断退让？'],
- ['被热评绑架的小店','一条「圣诞树就该是粉色」的热评拿了三万赞，仓库连夜把树全喷粉。第二天的热评说绿树才有节日感。仓库还没下班。'],
- ['留在门外的长辈','今年只认扫码取礼。爷爷拿着亲手抄下的取件号，按了三遍门铃。门内的屏幕播报「服务无障碍率 100%」。'],
- ['不敢改变的圣诞镇','委员会规定每年用同一棵树、同一批彩灯、同一张合照。排照片时有人问起没来的邻居，委员说给他留的位置和去年一样，P上去就好了。']
+export const GROUPS = ['Devotion','Dignity','Warmth','Wisdom'];
+const FAILURE_STORIES = [
+  ['A Hollow Exchange','Counting only price tags drained the hush from the room, leaving two quiet gifts without heart.'],
+  ['Too Proud to Wait','Rushing ahead turned gentle care into anxious display before either could speak.'],
+  ['Unbowed Pride','Guarding appearances tightly left the flat feeling crisp yet terribly lonely.'],
+  ['Foolish Extravagance','Spending pride over warmth emptied the table faster than the winter wind.'],
+  ['A Cold Parlor','Thrift without tenderness chilled the stove before the Christmas chops could finish.'],
+  ['Too Much Glitter','Blinding lights crowded out the quiet corner where true comfort lives.'],
+  ['Hasty Judgment','Closing the heart early shut out the very grace waiting on the stair.'],
+  ['Stubborn Hesitation','Overthinking every coin stole the simple bravery that turns a gift wise.']
 ];
-export const BAD_ENDINGS=FAILURE_STORIES.map(([title,copy],id)=>({
- id,title,copy,group:Math.floor(id/2),direction:id%2?'high':'low'
+export const BAD_ENDINGS = FAILURE_STORIES.map(([title,copy],id) => ({
+  id,title,copy,group:Math.floor(id/2),direction:id%2?'high':'low'
 }));
-export function evaluateEnding(values){for(let i=0;i<4;i++){if(values[i]<=15)return BAD_ENDINGS[i*2];if(values[i]>=85)return BAD_ENDINGS[i*2+1]}return null}
-export function applyDecision(values,delta){return values.map((v,i)=>Math.max(0,Math.min(100,v+delta[i])))}
+export function evaluateEnding(values){
+  for(let i=0;i<4;i++){
+    if(values[i]<=15)return BAD_ENDINGS[i*2];
+    if(values[i]>=85)return BAD_ENDINGS[i*2+1];
+  }
+  return null;
+}
+export function applyDecision(values,delta){
+  return values.map((v,i)=>Math.max(0,Math.min(100,v+delta[i])));
+}

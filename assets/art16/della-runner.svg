@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="120" viewBox="0 0 80 120">
+  <ellipse cx="40" cy="96" rx="22" ry="9" fill="#18223544"/>
+  <!-- Fluttering crimson scarf -->
+  <path d="M27 42Q14 26 22 10L34 14Q26 30 36 42Z" fill="#a82d42" stroke="#5b1421" stroke-width="2"/>
+  <path d="M48 44Q61 28 53 12L42 16Q49 30 41 44Z" fill="#c44257" stroke="#5b1421" stroke-width="2"/>
+  <!-- Warm wool skirt hem -->
+  <path d="M24 72h32l6 24H18Z" fill="#5e2d35" stroke="#36181e" stroke-width="2"/>
+  <!-- Brown winter coat -->
+  <path d="M20 44h40l5 32H15Z" fill="#7c5238" stroke="#452b1b" stroke-width="2"/>
+  <path d="M22 48h10v22H18Zm26 0h10l4 22H52Z" fill="#6b442d"/>
+  <!-- Lantern glow in right hand -->
+  <circle cx="62" cy="72" r="14" fill="#ffe18c55"/>
+  <rect x="57" y="65" width="10" height="13" rx="2" fill="#ffd977" stroke="#593f22" stroke-width="2"/>
+  <!-- Brown hat & trailing chestnut hair -->
+  <path d="M22 40Q20 18 40 16Q60 18 58 40Q52 60 40 62Q28 60 22 40Z" fill="#6b3922" stroke="#422111" stroke-width="2"/>
+  <path d="M28 24Q40 18 52 24Q50 48 40 56Q30 48 28 24Z" fill="#8f5130"/>
+  <ellipse cx="40" cy="36" rx="18" ry="11" fill="#5e3e28" stroke="#3c2618" stroke-width="2"/>
+  <ellipse cx="40" cy="33" rx="12" ry="7" fill="#7c5238"/>
+  <path d="M28 35q12 5 24 0" fill="none" stroke="#a62e42" stroke-width="3"/>
+</svg>

@@ -1,4 +1,4 @@
-export const PROFILE_STORAGE_KEY = 'christmas-confession-profile-v1';
+export const PROFILE_STORAGE_KEY = 'magi-christmas-profile-v2';
 
 const EMPTY_PROFILE = Object.freeze({ to: '', from: '', msg: '', contact: '', bday: '' });
 let activeProfile = { ...EMPTY_PROFILE };
@@ -148,7 +148,7 @@ export function getRecipient(state) {
   return cleanName(state?.recipientName || activeProfile.to || '');
 }
 
-export function getDisplayRecipient(state, fallback = '特别的你') {
+export function getDisplayRecipient(state, fallback = 'Della') {
   if (state?.stolen && !state?.done?.marketing) return '_ _ _ _';
   return getRecipient(state) || fallback;
 }
@@ -157,50 +157,39 @@ export function hasCustomSender(state) {
   return Boolean(cleanName(state?.senderName || activeProfile.from || ''));
 }
 
-export function getSender(state, fallback = '送礼物的那个人') {
+export function getSender(state, fallback = 'Jim') {
   return cleanName(state?.senderName || activeProfile.from || '') || fallback;
 }
 
 export function buildPostcardParagraphs(state) {
-  const recipient = getRecipient(state) || '亲爱的你';
+  const recipient = getRecipient(state) || 'Della';
   return [
-    `${recipient}，圣诞快乐！`,
-    '本来只是想把一句祝福送给你，没想到绕了这么远的路。',
-    '不过，能和你一起收拾行李、追赶圣诞老人、弹完一首歌，再把这场小小的混乱变好，好像也很值得。',
-    '那张相识时的 BINGO，让我有了认识你的机会。',
-    '愿你的新一年，有想去的地方，有喜欢的旋律，有被认真回应的心愿。也愿未来的故事里，我们还可以一起闯关。',
-    '希望以后还有机会一起玩 BINGO，说不定哪天就把这张卡全连起来了。',
-    '这一次，名字写对了，祝福也终于送到你手里。♡'
+    `Merry Christmas, ${recipient}.`,
+    'After counting every penny and hurrying down snowy Broadway, our gifts sit side by side by the hearth.',
+    'The platinum chain awaits a watch; the jeweled combs await long chestnut hair.',
+    'Yet what we traded proves the oldest Magi truth: love outlasts every price tag. ♡'
   ];
 }
 
 function defaultConfessionText(recipient, sender) {
   return [
-    `亲爱的 ${recipient}：`,
+    `Dear ${recipient},`,
     '',
-    '感谢你能游玩到这里！',
+    'Merry Christmas from our little $8 flat above Broadway.',
     '',
-    '其实，我一直想把这份心意用一种不太一样的方式交给你。每次遇见你，空气都会悄悄变得安静一点，仿佛千禧年的像素星光一齐落在了屏幕中央。',
+    'You traded your cascading chestnut hair for twenty dollars to buy the platinum fob chain my watch deserved. Yet I parted with that very gold heirloom so the jeweled tortoise-shell combs you admired could finally be yours.',
     '',
-    'There are billions of people on the planet.',
-    '我们每天都会遇见很多人，也会与许多人擦肩而过。很难解释为什么偏偏是某个人，会让自己忍不住多看一眼，会让一个普通的瞬间变得不可复制。对我来说，那个人就是你。',
+    'Tonight neither gift can be worn—and still, nothing could shine brighter. Like the wise Magi of old, we wrapped our dearest treasures in quiet devotion, without asking what the market might charge.',
     '',
-    '这个小小的网站没有做得很「现代」，因为有些认真的喜欢，适合用笨拙又诚恳的方式一点点藏进菜单、音乐、BINGO 迷宫和最后的圣诞来信里。',
-    '',
-    '我希望你能够一直去做自己热爱的事情，去唱歌，去探索想去的地方，去成为自己想成为的人。即使未来的道路和想象中不完全一样，也没有关系。',
-    '如果某天觉得累了，你不必时时刻刻都表现得坚强。可以有自己的空间，可以什么都不做，只是安静地休息一下。我愿意陪你一起面对那些并不容易的小问题——两个人分担的世界，总会显得温柔一点。',
-    '',
-    '我不想给你太多压力——只是希望在明年的今天，以及往后每一个下雪或不下雪的圣诞夜，还能为你点亮一盏小小的像素灯，把祝福亲手送到你面前。',
-    '',
-    '圣诞快乐，愿你永远被温柔以待。',
+    'Set the chops on the hearth and keep the music box softly turning. May every winter ahead find us warm, honest, and gladly together.',
     '',
     sender
   ].join('\n');
 }
 
 export function getConfessionLetter(state) {
-  const recipient = getRecipient(state) || '特别的你';
-  const sender = getSender(state, '想陪你过圣诞的人');
+  const recipient = getRecipient(state) || 'Della';
+  const sender = getSender(state, 'Jim');
   let text;
   if (activeProfile.msg) {
     const groups = activeProfile.msg
@@ -210,8 +199,8 @@ export function getConfessionLetter(state) {
     const firstLine = groups[0]?.[0] || '';
     const hasGreeting =
       firstLine.includes(recipient) ||
-      /^亲爱的|^Dear\b|^To\b/i.test(firstLine);
-    if (!hasGreeting) groups.unshift([`亲爱的 ${recipient}：`]);
+      /^Dear\b|^To\b/i.test(firstLine);
+    if (!hasGreeting) groups.unshift([`Dear ${recipient},`]);
     const lastLine = groups.at(-1)?.at(-1) || '';
     if (lastLine !== sender) groups.push([sender]);
     text = groups.map((g) => g.join('\n')).join('\n\n');
@@ -237,32 +226,31 @@ export function getContactLabel(url = getContactUrl()) {
   if (!url) return '';
   try {
     const host = new URL(url).hostname.toLowerCase();
-    if (host.includes('instagram.com')) return 'Instagram · 私信回应 ↗';
-    if (host.includes('t.me')) return 'Telegram · 私信回应 ↗';
-    if (host.includes('x.com') || host.includes('twitter.com')) return 'X · 私信回应 ↗';
-    if (host.includes('github.com')) return 'GitHub · 去看看 ↗';
+    if (host.includes('instagram.com')) return 'Reply on Instagram ↗';
+    if (host.includes('t.me')) return 'Reply on Telegram ↗';
+    if (host.includes('x.com') || host.includes('twitter.com')) return 'Reply on X ↗';
+    if (host.includes('github.com')) return 'Visit on GitHub ↗';
   } catch {}
-  return '悄悄回应这份心意 ↗';
+  return 'Send a Quiet Reply ↗';
 }
 
 function parseMonthDay(raw) {
-  const text = String(raw ?? '').normalize('NFKC').replace(/\s+/g, '');
-  let m = text.match(/^(?:\d{4}[\/.-])?(\d{1,2})(?:月|[\/.-])(\d{1,2})(?:日|号)?$/);
+  const text = String(raw ?? '').normalize('NFKC').trim();
+  const months = { jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12 };
+  const wordMatch = text.match(/^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s*(\d{1,2})$/i);
+  if (wordMatch) {
+    const day = Number(wordMatch[2]);
+    if (day >= 1 && day <= 31) return [months[wordMatch[1].slice(0,3).toLowerCase()], day];
+  }
+  const compact = text.replace(/\s+/g, '');
+  let m = compact.match(/^(?:\d{4}[\/.-])?(\d{1,2})[\/.-](\d{1,2})$/);
   if (m) {
-    const month = Number(m[1]);
-    const day = Number(m[2]);
+    const month = Number(m[1]), day = Number(m[2]);
     if (month >= 1 && month <= 12 && day >= 1 && day <= 31) return [month, day];
   }
-  m = text.match(/^(\d{2})(\d{2})$/);
+  m = compact.match(/^(\d{2})(\d{2})$/);
   if (m) {
-    const month = Number(m[1]);
-    const day = Number(m[2]);
-    if (month >= 1 && month <= 12 && day >= 1 && day <= 31) return [month, day];
-  }
-  m = text.match(/^(\d{1})(\d{2})$/);
-  if (m) {
-    const month = Number(m[1]);
-    const day = Number(m[2]);
+    const month = Number(m[1]), day = Number(m[2]);
     if (month >= 1 && month <= 12 && day >= 1 && day <= 31) return [month, day];
   }
   return null;
@@ -271,17 +259,15 @@ function parseMonthDay(raw) {
 export function matchesBirthday(value) {
   const inputRaw = String(value ?? '').normalize('NFKC').trim();
   if (!inputRaw) return false;
-  const targetRaw = activeProfile.bday || '12月25日';
+  const targetRaw = activeProfile.bday || '12/25';
   const inputMd = parseMonthDay(inputRaw);
   const targetMd = parseMonthDay(targetRaw);
-  if (inputMd && targetMd) {
-    return inputMd[0] === targetMd[0] && inputMd[1] === targetMd[1];
-  }
+  if (inputMd && targetMd) return inputMd[0] === targetMd[0] && inputMd[1] === targetMd[1];
   return inputRaw.toLowerCase() === targetRaw.normalize('NFKC').trim().toLowerCase();
 }
 
 export function getBirthdayHint() {
-  return activeProfile.bday ? '专属暗号日期' : '圣诞节是几月几日？（12月25日）';
+  return activeProfile.bday ? 'Special keepsake date' : 'Christmas Day (Dec 25)';
 }
 
 export function buildShareUrl(
@@ -299,11 +285,8 @@ export function buildShareUrl(
     if (clean[key]) payload[key] = clean[key];
   }
   if (Object.keys(payload).length) {
-    if (compact) {
-      url.searchParams.set('c', encodePayload(payload));
-    } else {
-      for (const [k, v] of Object.entries(payload)) url.searchParams.set(k, v);
-    }
+    if (compact) url.searchParams.set('c', encodePayload(payload));
+    else for (const [k, v] of Object.entries(payload)) url.searchParams.set(k, v);
   }
   return url.toString();
 }

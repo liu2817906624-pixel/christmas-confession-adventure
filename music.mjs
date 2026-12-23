@@ -1,4 +1,4 @@
-import {SOUNDTRACK} from './soundtrack.mjs?v=62';
+import {SOUNDTRACK} from './soundtrack.mjs?v=63';
 
 const GUIDE_TRACKS = {
   greeting: {
@@ -50,7 +50,7 @@ export const MUSIC_TRACKS = Object.fromEntries(
 
 export function createMusicPlayer(onChange = () => {}) {
   const positions = new Map();
-  const storageKey = (trackId) => 'christmas-confession-music:' + trackId;
+  const storageKey = (trackId) => 'magi-christmas-music:' + trackId;
   function remembered(trackId) {
     if (positions.has(trackId)) return positions.get(trackId);
     try {

@@ -1,1 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="128" viewBox="-1 -2 34 44"><path d="M11 27v7h-2v2h5v-2h-1V27" fill="#302f39"/><path d="M20 27v7h-2v2h5v-2h-1V27" fill="#302f39"/><path d="M8 18q-4-3-5 1t4 4q-2 6 3 7 1 4 6 2 4 2 7-1 4 0 3-5 4-5-1-8Z" fill="#fbf2da" stroke="#756e67"/><path d="M9 27q2 4 5 1 2 4 5 1 3 2 6-2" fill="none" stroke="#d4c8b3"/><path d="m9 20 14 1-1 3-9-1-3 6-3-2 3-5Z" fill="#a12e45"/><path d="m9 25 3 1" stroke="#f5c976"/><path d="M7 8Q0 6 1 12t8 0m14-4q8-3 8 2t-8 4" fill="#383843"/><ellipse cx="16" cy="13" rx="8" ry="10" fill="#363640"/><g fill="#fffdf0"><ellipse cx="14" cy="11" rx="2.5" ry="3.4"/><ellipse cx="19" cy="11" rx="2.5" ry="3.4"/></g><path d="M14 11v2m5-2v2" stroke="#231f28" stroke-width="1.8"/><path d="M14 18q3 2 5-1" stroke="#aaa3a0" fill="none"/><path d="M7 8q-3-4 1-5 0-4 5-2 3-3 6 0 5-2 5 2 4 2 0 5-3 2-5 0-3 3-6 0-3 3-6 0Z" fill="#fff9e9" stroke="#cfc3ae"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="128" viewBox="0 0 96 128" shape-rendering="crispEdges">
+  <ellipse cx="48" cy="121" rx="28" ry="5" fill="#2c1d1838"/>
+  <!-- Trousers & leather boots -->
+  <rect x="32" y="96" width="13" height="20" fill="#2e313a"/>
+  <rect x="51" y="96" width="13" height="20" fill="#2e313a"/>
+  <rect x="28" y="114" width="18" height="7" rx="2" fill="#282223"/>
+  <rect x="50" y="114" width="18" height="7" rx="2" fill="#282223"/>
+  <!-- Edwardian overcoat -->
+  <path d="M23 55h50l5 45H18Z" fill="#463a35" stroke="#29211e" stroke-width="2"/>
+  <path d="M18 60h12l-3 32H14Zm48 0h12l4 32H69Z" fill="#463a35" stroke="#29211e" stroke-width="2"/>
+  <!-- Inner tweed waistcoat -->
+  <path d="M36 56h24l2 34H34Z" fill="#6b5243"/>
+  <!-- Crisp collar & burgundy necktie -->
+  <path d="M37 55h22l-11 10Z" fill="#f7eed8"/>
+  <path d="M45 58h6l1 15-4 4-4-4Z" fill="#9a2b3f"/>
+  <!-- Coat lapels -->
+  <path d="M30 56h8l-5 24-7-6Zm36 0h-8l5 24 7-6Z" fill="#372d28"/>
+  <!-- Iconic gold pocket-watch chain draped across vest -->
+  <path d="M39 79q9 9 18 0" fill="none" stroke="#f0c96f" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="48" cy="83" r="3" fill="#ffe194" stroke="#a6792b" stroke-width="1"/>
+  <!-- Coat buttons -->
+  <rect x="33" y="75" width="3" height="3" fill="#b8985c"/>
+  <rect x="60" y="75" width="3" height="3" fill="#b8985c"/>
+  <!-- Hands holding small parcel -->
+  <rect x="14" y="88" width="10" height="8" rx="2" fill="#ecc4a5"/>
+  <rect x="72" y="88" width="10" height="8" rx="2" fill="#ecc4a5"/>
+  <!-- Head & hair -->
+  <rect x="31" y="23" width="34" height="30" rx="3" fill="#ecc3a5"/>
+  <rect x="29" y="13" width="38" height="16" rx="2" fill="#3b2d26"/>
+  <path d="M29 22h9v10h-9Zm29 0h9v10h-9Z" fill="#3b2d26"/>
+  <rect x="34" y="15" width="18" height="3" fill="#59453b"/>
+  <!-- Kind eyes & brows -->
+  <rect x="36" y="31" width="6" height="2" fill="#3b2d26"/>
+  <rect x="54" y="31" width="6" height="2" fill="#3b2d26"/>
+  <rect x="37" y="35" width="5" height="6" fill="#2c221d"/>
+  <rect x="54" y="35" width="5" height="6" fill="#2c221d"/>
+  <rect x="38" y="36" width="2" height="2" fill="#fffaf0"/>
+  <rect x="55" y="36" width="2" height="2" fill="#fffaf0"/>
+  <!-- Warm quiet smile & rosy cheeks -->
+  <rect x="33" y="42" width="6" height="3" fill="#d99a92"/>
+  <rect x="57" y="42" width="6" height="3" fill="#d99a92"/>
+  <path d="M44 47q4 3 8 0" fill="none" stroke="#8d534b" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,6 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="140" viewBox="0 0 360 140" shape-rendering="crispEdges">
-<defs><filter id="glow"><feDropShadow dx="1" dy="2" stdDeviation="1" flood-color="#452c3d" flood-opacity=".55"/></filter><g id="deer"><path d="M9 47 5 34 12 30 22 37 47 37 51 22 63 18 73 25 69 35 58 37 54 53 28 55 17 51Z" fill="#bb8a57" stroke="#614d40" stroke-width="2"/><path d="m52 22-4-10 5-2 2 6 5-9 4 2-3 9 8-4 2 4-9 7" fill="#d0b489" stroke="#715941" stroke-width="2"/><path d="m52 14-7-4m15 0 1-8m3 14 9-2" stroke="#d0b489" stroke-width="3"/><path d="m22 52-4 15-10 4m23-16 5 13 10 3m7-20 6 14 9 1m-14-22 10 6 9 0" fill="none" stroke="#8b684b" stroke-width="5"/><path d="m9 70 7 1m22-1 8 2m13-5 9 1" stroke="#493f37" stroke-width="4"/><path d="M48 39 55 42 59 35" stroke="#b33e50" stroke-width="5" fill="none"/><circle cx="55" cy="43" r="3" fill="#f7d385"/><rect x="64" y="25" width="3" height="3" fill="#362e33"/><circle cx="72" cy="28" r="4" fill="#d75a65"/><path d="m9 44-7-5" stroke="#eed7ad" stroke-width="4"/></g></defs>
-<g filter="url(#glow)"><path d="M90 91Q180 115 306 71" fill="none" stroke="#e9ca80" stroke-width="3"/><path d="M104 80Q175 86 307 58" fill="none" stroke="#b79b58" stroke-width="2"/>
-<g transform="translate(112 47) rotate(-8)"><use href="#deer"/></g><g transform="translate(188 23) rotate(-6)"><use href="#deer"/></g><g transform="translate(265 0)"><use href="#deer"/></g>
-<path d="m14 91 75 6 20-20 10 3-13 32-81 0Z" fill="#ac344c" stroke="#653746" stroke-width="3"/><path d="M13 95 92 101 110 88" fill="none" stroke="#edc880" stroke-width="5"/><path d="M8 117h99q18 0 20-12" fill="none" stroke="#e9c281" stroke-width="5"/><path d="M34 110v7m54-7v7" stroke="#9e7650" stroke-width="4"/>
-<path d="M22 63 11 89 48 94 51 72 38 58Z" fill="#ad8b59" stroke="#795747" stroke-width="3"/><path d="M24 62 27 54 37 56 36 64" fill="#d1b17b"/><g fill="#f7df9d"><path d="m100 39 2 5 6 2-6 2-2 6-2-6-5-2 5-2Z"/><path d="m205 11 1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/><path d="m328 73 2 5 5 1-5 2-2 5-2-5-5-2 5-1Z"/></g></g></svg>
+  <defs><filter id="glow"><feDropShadow dx="1" dy="2" stdDeviation="1.5" flood-color="#2c1c28" flood-opacity=".5"/></filter></defs>
+  <g filter="url(#glow)">
+    <!-- Reins -->
+    <path d="M138 72Q205 90 296 66" fill="none" stroke="#e4be70" stroke-width="2.5"/>
+    <!-- Two trotting silhouettes pulling the 1905 post sleigh -->
+    <g transform="translate(222 50)">
+      <path d="M12 30l-4-14 8-4 10 6 24 0 8-12 8 2-2 10 6 8-8 6-12 0-4 18-10 2 0-16-14 0-6 16-8-2Z" fill="#6b442d" stroke="#3c2416" stroke-width="2"/>
+      <path d="M52 24l6 4 6-6" fill="none" stroke="#d8b263" stroke-width="3"/>
+      <circle cx="63" cy="18" r="2" fill="#fff5cc"/>
+    </g>
+    <!-- Mahogany & burgundy winter post sleigh -->
+    <path d="M36 58h96l16 32-12 18H44l-14-26Z" fill="#7d2234" stroke="#45121d" stroke-width="3"/>
+    <path d="M26 112h118q22 0 24-16" fill="none" stroke="#e4be70" stroke-width="5" stroke-linecap="round"/>
+    <path d="M56 104v8m62-8v8" stroke="#9e743c" stroke-width="4"/>
+    <rect x="44" y="64" width="76" height="10" fill="#d8b263"/>
+    <!-- Brass headlamp -->
+    <circle cx="146" cy="78" r="8" fill="#ffe79e" stroke="#8a6220" stroke-width="2"/>
+    <!-- Postbag & sealed parcel -->
+    <rect x="52" y="42" width="38" height="22" rx="4" fill="#9c7344" stroke="#593c22" stroke-width="2"/>
+    <rect x="92" y="46" width="28" height="18" rx="2" fill="#fff4d8" stroke="#a22d40" stroke-width="2"/>
+    <path d="M93 47l13 9 13-9" fill="none" stroke="#a22d40" stroke-width="2"/>
+    <!-- Top-hatted winter post driver -->
+    <rect x="116" y="34" width="18" height="18" rx="3" fill="#463a35"/>
+    <rect x="119" y="21" width="12" height="14" rx="2" fill="#f0c8a8"/>
+    <rect x="115" y="10" width="20" height="11" fill="#2c2422"/>
+    <rect x="112" y="19" width="26" height="3" fill="#2c2422"/>
+    <!-- Trailing gold snow sparkles -->
+    <g fill="#ffebb0">
+      <circle cx="18" cy="48" r="3"/><circle cx="28" cy="30" r="2.5"/><circle cx="322" cy="40" r="3"/>
+    </g>
+  </g>
+</svg>

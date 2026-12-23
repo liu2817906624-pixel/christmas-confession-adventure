@@ -1,13 +1,13 @@
 export const SOUNDTRACK = {
   greeting: ['Jingle Bells Music Box', null, 'greeting'],
-  theft: ['Sleigh Chase', null, 'greeting'],
-  memories: ['Polaroid Waltz', null, 'greeting'],
-  maze: ['BINGO Courtyard', null, 'greeting'],
-  packing: ['Suitcase Melody', null, 'greeting'],
-  sea: ['Starlight Voyage', null, 'greeting'],
-  marketing: ['Christmas Shop Tune', null, 'greeting'],
-  pianoFinale: ['Christmas Wish Finale', null, 'walk', 0],
-  walk: ['A Walk With You', null, 'walk']
+  theft: ['Broadway Post Sleigh', null, 'greeting'],
+  memories: ['Flat Keepsake Waltz', null, 'greeting'],
+  maze: ['Snowy Broadway Square', null, 'greeting'],
+  packing: ['Gift Case Melody', null, 'greeting'],
+  sea: ['Gaslight Dash', null, 'greeting'],
+  marketing: ['Watchmaker Tune', null, 'greeting'],
+  pianoFinale: ['Christmas Eve Finale', null, 'walk', 0],
+  walk: ['By the Hearth', null, 'walk']
 };
 
 export function trackForScene(stage, _theme, state) {

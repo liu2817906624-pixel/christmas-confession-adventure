@@ -40,7 +40,7 @@
 .closing-letter .ink-accent { text-shadow:none; }
 
 /* The original red title bars and buttons keep near-white, gently tinted words. */
-:is(.primary-button,.box-title,.window-title) {
+:is(.primary-button,.box-title,.window-title,.postcard-caption button[data-letter],.postcard-letter article button) {
  --word-rose:#fff4f8; --word-violet:#f9f4ff; --word-teal:#eefff8;
  --word-amber:#fff8e0; --word-green:#f1ffe8; --word-blue:#f2f8ff;
 }
